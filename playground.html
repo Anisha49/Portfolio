@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playground — Anisha Bhegade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root {
+      --bg:#F9F9F7; --white:#FFFFFF; --surface:#F2F2EF; --surface-2:#EBE8E5;
+      --text:#111111; --text-2:#555555; --text-3:#9A9A9A;
+      --accent:#DE1C59; --accent-dk:#B8164A;
+      --accent-light:#FDEDF3; --accent-mid:#F4A0BF;
+      --border:#E2E2DE;
+      --r-sm:8px; --r-md:14px; --r-lg:20px; --r-xl:28px; --r-pill:999px;
+    }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 200;
+      background: rgba(255,255,255,0.90);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(226,226,222,0.85);
+      border-radius: 999px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04);
+      transition: box-shadow 0.3s; white-space: nowrap;
+    }
+    nav.scrolled { box-shadow: 0 4px 28px rgba(0,0,0,0.11), 0 1px 4px rgba(0,0,0,0.06); }
+    .nav-inner {
+      display: flex; align-items: center; gap: 2px;
+      padding: 6px 6px 6px 20px;
+      height: auto; max-width: none; margin: 0;
+    }
+    .nav-logo { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:17px; letter-spacing:-.5px; color:var(--text); text-decoration:none; margin-right:8px; }
+    .nav-logo em { font-style:normal; color:var(--accent); }
+    .nav-right { display:flex; align-items:center; gap:0; list-style:none; }
+    .nav-right li { padding:8px 16px; border-radius:999px; transition:background 0.18s; position:relative; }
+    .nav-right li:hover { background:var(--surface); }
+    .nav-right li:hover .nav-title { color:var(--text); }
+    .nav-title { font-size:13px; font-weight:400; color:var(--text-2); text-decoration:none; display:block; }
+    .nav-right li.active .nav-title { color:var(--text); font-weight:500; }
+    .nav-right li.active::after {
+      content:''; position:absolute; bottom:5px;
+      left:50%; transform:translateX(-50%);
+      width:4px; height:4px; border-radius:50%; background:#E8A02D;
+    }
+    .nav-subtitle {
+      position:fixed; top:80px; left:50%; transform:translateX(-50%);
+      font-size:11.5px; font-weight:400; color:#6aab6a;
+      white-space:nowrap; z-index:199; pointer-events:none; transition:opacity 0.15s;
+    }
+    .nav-subtitle a { color:#6aab6a; text-decoration:none; pointer-events:all; }
+    .nav-subtitle a:hover { text-decoration:underline; }
+    .nav-menu-btn {
+      display:none; background:var(--surface); border:none; border-radius:999px;
+      color:var(--text-2); font-size:13px; font-weight:500; font-family:'Inter',sans-serif;
+      padding:7px 18px; cursor:pointer; transition:background 0.18s; white-space:nowrap;
+    }
+    .nav-menu-btn:hover { background:var(--border); color:var(--text); }
+    @media (max-width:600px) {
+      nav { left:20px; right:20px; transform:none; }
+      .nav-inner { justify-content:space-between; padding:7px 7px 7px 18px; }
+      .nav-menu-btn { display:block; }
+      .nav-right { display:none; }
+      .nav-subtitle { display:none; }
+    }
+    .mobile-menu {
+      display:none; position:fixed;
+      top:76px; left:20px; right:20px; z-index:199;
+      background:rgba(255,255,255,0.96); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+      border:1px solid rgba(226,226,222,0.85); border-radius:20px;
+      box-shadow:0 8px 32px rgba(0,0,0,0.10);
+      flex-direction:column; padding:8px;
+    }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { font-size:15px; font-weight:400; color:var(--text-2); text-decoration:none; padding:13px 16px; border-radius:12px; text-align:center; transition:background 0.18s,color 0.18s; }
+    .mobile-menu a:hover { background:var(--surface); color:var(--text); }
+    .mobile-menu .mob-cta { margin-top:4px; background:var(--text); color:#fff; text-align:center; padding:13px 16px; border-radius:12px; font-size:15px; font-weight:500; }
+    .mobile-menu .mob-cta:hover { background:var(--accent); color:#fff; }
+
+    /* ─── PAGE HERO ─── */
+    .page-hero {
+      max-width: 1160px; margin: 0 auto;
+      padding: 140px 40px 60px;
+    }
+    .eyebrow {
+      font-size:11px; font-weight:700; letter-spacing:1.8px;
+      text-transform:uppercase; color:var(--accent); margin-bottom:14px;
+    }
+    .page-hero h1 {
+      font-family:'Bricolage Grotesque',sans-serif;
+      font-size:clamp(38px, 5vw, 68px); font-weight:800;
+      letter-spacing:-2.5px; line-height:1.05; color:var(--text);
+      margin-bottom:20px;
+    }
+    .page-hero p {
+      font-size:17px; color:var(--text-2); line-height:1.7; max-width:520px;
+    }
+
+    /* ─── AI EXPERIMENTS ─── */
+    .ai-wrap {
+      max-width:1160px; margin:0 auto; padding:40px 40px 80px;
+      border-top: 1px solid var(--border);
+    }
+    .ai-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:32px; }
+    .ai-header-left .eyebrow { margin-bottom:10px; }
+    .ai-title { font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(26px,3vw,38px); font-weight:800; letter-spacing:-1px; line-height:1.1; }
+    .ai-sub { font-size:13.5px; color:var(--text-3); max-width:280px; line-height:1.6; text-align:right; }
+    .ai-grid { display:flex; gap:16px; flex-wrap:wrap; }
+    .ai-card {
+      flex:1; min-width:280px; max-width:380px;
+      background:var(--white); border:1px solid var(--border);
+      border-radius:var(--r-xl); overflow:hidden;
+      text-decoration:none; color:inherit;
+      display:flex; flex-direction:column;
+      transition:border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .ai-card:hover { border-color:transparent; transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,0.1); }
+    .ai-card-thumb {
+      flex:1; position:relative; overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+      padding:14px; min-height:260px;
+    }
+    .ai-card-body { padding:20px 22px 24px; }
+    .ai-card-tag { font-size:10.5px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:var(--text-3); margin-bottom:8px; }
+    .ai-card-name { font-family:'Bricolage Grotesque',sans-serif; font-size:20px; font-weight:800; letter-spacing:-0.4px; margin-bottom:8px; }
+    .ai-card-desc { font-size:13.5px; color:var(--text-2); line-height:1.6; margin-bottom:16px; }
+    .ai-card-link { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--text); }
+    .ai-card-link svg { transition:transform 0.2s; }
+    .ai-card:hover .ai-card-link svg { transform:translate(2px,-2px); }
+
+    /* Clarion thumbnail */
+    .clarion-thumb {
+      width:100%; height:100%; background:#0C1120;
+      position:relative; overflow:hidden;
+      display:flex; flex-direction:column; font-family:'Inter',sans-serif;
+    }
+    .cl-float-conf { position:absolute; top:8px; left:8px; z-index:10; background:#10162A; border:1px solid #232C47; border-radius:8px; padding:6px 10px; }
+    .cl-float-conf .lbl { font-size:7.5px; font-weight:700; letter-spacing:0.8px; color:#8991AB; text-transform:uppercase; }
+    .cl-float-conf .val { font-size:15px; font-weight:800; color:#fff; line-height:1.1; }
+    .cl-float-sig { position:absolute; bottom:8px; right:8px; z-index:10; background:#10162A; border:1px solid #232C47; border-radius:8px; padding:6px 10px; text-align:right; }
+    .cl-float-sig .lbl { font-size:7.5px; font-weight:700; letter-spacing:0.8px; color:#8991AB; text-transform:uppercase; }
+    .cl-float-sig .val { font-size:13px; font-weight:800; color:#fff; line-height:1.1; }
+    .cl-ticker { background:#070A14; border-bottom:1px solid #1A2138; padding:6px 10px; display:flex; gap:12px; font-size:8.5px; color:#8991AB; flex-shrink:0; font-variant-numeric:tabular-nums; }
+    .cl-ticker b { color:#E7E9F5; margin-right:2px; }
+    .cl-ticker .up { color:#0FB27A; }
+    .cl-ticker .dn { color:#E5484D; }
+    .cl-topbar { border-bottom:1px solid #1A2138; padding:6px 10px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+    .cl-crumb { font-size:8px; color:#8991AB; }
+    .cl-crumb b { color:#E7E9F5; }
+    .cl-search { background:#070A14; border:1px solid #232C47; border-radius:5px; padding:3px 7px; font-size:7.5px; color:#8991AB; display:flex; align-items:center; gap:4px; }
+    .cl-body { display:grid; grid-template-columns:1.5fr 1fr; flex:1; overflow:hidden; }
+    .cl-col { padding:10px; }
+    .cl-col + .cl-col { border-left:1px solid #1A2138; }
+    .cl-panel-title { font-size:7px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:#8991AB; margin-bottom:7px; display:flex; justify-content:space-between; }
+    .cl-live { color:#0FB27A; display:flex; align-items:center; gap:3px; }
+    .cl-live::before { content:''; width:4px; height:4px; border-radius:50%; background:#0FB27A; display:inline-block; }
+    .cl-chart { background:#070A14; border:1px solid #1A2138; border-radius:7px; padding:8px; margin-bottom:8px; }
+    .cl-chart-nums { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px; }
+    .cl-chart-big { font-size:14px; font-weight:700; color:#E7E9F5; font-variant-numeric:tabular-nums; }
+    .cl-chart-delta { font-size:9px; font-weight:700; color:#0FB27A; }
+    .cl-news { padding:5px 0; border-top:1px solid #1A2138; }
+    .cl-news:first-of-type { border-top:none; padding-top:0; }
+    .cl-news-tag { display:inline-block; border:1px solid #232C47; border-radius:3px; padding:1px 4px; font-size:7px; font-weight:700; color:#E7E9F5; margin-right:4px; }
+    .cl-news-src { font-size:7px; color:#8991AB; }
+    .cl-news-hl { font-size:8.5px; color:#D3D7EC; line-height:1.35; margin-top:2px; }
+    .cl-news-chg { font-size:7.5px; font-weight:700; margin-top:2px; }
+    .cl-signal { background:#070A14; border:1px solid #1A2138; border-radius:6px; padding:6px 8px; margin-bottom:5px; }
+    .cl-signal-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:3px; }
+    .cl-signal-co { font-size:9px; font-weight:700; color:#E7E9F5; }
+    .cl-signal-conf { font-size:7.5px; font-weight:700; color:#43D9A3; background:rgba(15,178,122,.15); border:1px solid rgba(15,178,122,.3); padding:1px 5px; border-radius:3px; }
+    .cl-signal-desc { font-size:7.5px; color:#8991AB; line-height:1.4; margin-bottom:4px; }
+    .cl-signal-foot { display:flex; justify-content:space-between; align-items:center; }
+    .cl-signal-flag { font-size:7px; font-weight:700; color:#9DB0FF; background:rgba(90,120,255,.12); padding:1px 5px; border-radius:3px; }
+    .cl-signal-score { font-size:7px; color:#8991AB; }
+
+    /* ─── GAMES SECTION ─── */
+    .games-wrap {
+      max-width:1160px; margin:0 auto; padding:40px 40px 80px;
+      border-top: 1px solid var(--border);
+    }
+    .games-header { margin-bottom:32px; }
+    .games-title { font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(26px,3vw,38px); font-weight:800; letter-spacing:-1px; line-height:1.1; }
+    .games-sub { font-size:14px; color:var(--text-3); margin-top:8px; line-height:1.6; }
+    .games-grid { display:flex; gap:16px; flex-wrap:wrap; }
+
+    /* MergeBlast thumbnail */
+    .mbn-wrap { width:100%; height:100%; background:#F4F1FF; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:28px 22px 22px; }
+    .mbn-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .mbn-tile { width:80px; height:80px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-family:'Bricolage Grotesque',sans-serif; font-size:18px; font-weight:800; color:#fff; box-shadow:0 8px 20px rgba(0,0,0,0.10); }
+    .mbn-bottom { text-align:center; }
+    .mbn-name { font-family:'Bricolage Grotesque',sans-serif; font-size:22px; font-weight:900; letter-spacing:-0.6px; color:#160640; }
+    .mbn-goal { font-size:11px; font-weight:600; color:#9070C0; letter-spacing:0.5px; margin-top:4px; }
+
+    /* UX Detective thumbnail */
+    .tnt-wrap { width:100%; height:100%; background:#0D0D1C; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:28px 24px; }
+    .tnt-q { font-family:'Bricolage Grotesque',sans-serif; font-size:108px; font-weight:900; color:#F2EDE3; line-height:0.88; letter-spacing:-6px; }
+    .tnt-divider { display:flex; align-items:center; gap:5px; }
+    .tnt-bar { height:6px; border-radius:99px; }
+    .tnt-label { font-family:'Bricolage Grotesque',sans-serif; font-size:9.5px; font-weight:700; letter-spacing:3.5px; text-transform:uppercase; color:rgba(242,237,227,0.28); }
+
+    /* ─── ANIMATIONS ─── */
+    [data-fade] { opacity:0; transform:translateY(22px); transition:opacity 0.65s ease, transform 0.65s ease; }
+    [data-fade].in { opacity:1; transform:none; }
+    [data-fade][data-d="1"] { transition-delay:0.08s; }
+    [data-fade][data-d="2"] { transition-delay:0.16s; }
+    [data-fade][data-d="3"] { transition-delay:0.24s; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      max-width:1160px; margin:0 auto; padding:28px 40px 36px;
+      display:flex; justify-content:space-between; align-items:center;
+      border-top:1px solid var(--border); font-size:12.5px; color:var(--text-3);
+    }
+    footer a { color:var(--text-3); text-decoration:none; transition:color 0.18s; }
+    footer a:hover { color:var(--accent); }
+    .footer-links { display:flex; gap:22px; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width:960px) {
+      .page-hero, .ai-wrap, .games-wrap { padding-left:24px; padding-right:24px; }
+      .ai-header { flex-direction:column; align-items:flex-start; gap:8px; }
+      .ai-sub { text-align:left; }
+    }
+    @media (max-width:600px) {
+      .page-hero { padding-left:16px; padding-right:16px; padding-top:110px; }
+      .ai-wrap, .games-wrap { padding-left:16px; padding-right:16px; }
+      footer { flex-direction:column; gap:16px; text-align:center; padding-left:16px; padding-right:16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══════════════════════════════════════ -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">Anisha<em>.</em></a>
+    <ul class="nav-right">
+      <li data-sub="a quick look at my process"><a href="index.html" class="nav-title">Home</a></li>
+      <li data-sub="recent projects and outcomes"><a href="index.html#work" class="nav-title">Work</a></li>
+      <li class="active" data-sub="fun experiments"><a href="playground.html" class="nav-title">Playground</a></li>
+      <li data-sub="read my resume ↗" data-sub-href="Anishaa_Resume.pdf"><a href="about.html" class="nav-title">About</a></li>
+    </ul>
+    <button class="nav-menu-btn" id="hamburger" aria-label="Menu">Menu</button>
+  </div>
+</nav>
+<div class="nav-subtitle" id="navSubtitle">fun experiments</div>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="index.html#work">Work</a>
+  <a href="playground.html" onclick="closeMobileMenu()">Playground</a>
+  <a href="about.html">About</a>
+  <a href="Anishaa_Resume.pdf" target="_blank" class="mob-cta">Resume</a>
+</div>
+<script>
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  btn.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('open');
+    btn.textContent = isOpen ? 'Close' : 'Menu';
+  });
+  function closeMobileMenu() {
+    menu.classList.remove('open');
+    btn.textContent = 'Menu';
+  }
+</script>
+
+<!-- ═══ PAGE HERO ══════════════════════════════════ -->
+<div class="page-hero">
+  <p class="eyebrow" data-fade>Playground</p>
+  <h1 data-fade data-d="1">Side projects &amp;<br>fun experiments.</h1>
+  <p data-fade data-d="2">In my free time I vibe code using Figma Make and Lovable to build fun, engaging products — AI tools, games, and design experiments.</p>
+</div>
+
+<!-- ═══ AI EXPERIMENTS ══════════════════════════════ -->
+<div class="ai-wrap" data-fade>
+  <div class="ai-header">
+    <div class="ai-header-left">
+      <p class="eyebrow">Side projects</p>
+      <h2 class="ai-title">AI Experiments</h2>
+    </div>
+    <p class="ai-sub">Built with Figma Make and Lovable to explore what AI-native products can feel like.</p>
+  </div>
+  <div class="ai-grid">
+
+    <!-- Clarion -->
+    <a href="clarion.html" class="ai-card" style="height:377px;">
+      <div class="ai-card-thumb" style="padding:0;">
+        <div class="clarion-thumb">
+          <div class="cl-float-conf">
+            <div class="lbl">AI Confidence</div>
+            <div class="val">94%</div>
+          </div>
+          <div class="cl-float-sig">
+            <div class="lbl">Signals Today</div>
+            <div class="val">3 new</div>
+          </div>
+          <div class="cl-ticker">
+            <span><b>S&amp;P 500</b> 5,287.63 <span class="up">+0.90%</span></span>
+            <span><b>NASDAQ</b> 18,610.38 <span class="up">+1.32%</span></span>
+            <span><b>10Y</b> 4.399% <span class="dn">−3bps</span></span>
+            <span><b>WTI</b> $78.26 <span class="dn">−0.43%</span></span>
+            <span><b>VIX</b> 13.65 <span class="dn">−1.2%</span></span>
+          </div>
+          <div class="cl-topbar">
+            <div class="cl-crumb"><b>Dashboard</b> / Morning Briefing</div>
+            <div class="cl-search">
+              <svg width="8" height="8" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.5"/><path d="M21 21l-4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              Search companies…
+            </div>
+          </div>
+          <div class="cl-body">
+            <div class="cl-col">
+              <div class="cl-chart">
+                <div class="cl-panel-title">Index Performance · Today</div>
+                <div class="cl-chart-nums">
+                  <span class="cl-chart-big">5,288</span>
+                  <span class="cl-chart-delta">+1.53%</span>
+                </div>
+                <svg viewBox="0 0 200 44" width="100%" height="44" preserveAspectRatio="none">
+                  <polyline points="0,36 20,32 40,34 60,26 80,28 100,20 120,22 140,14 160,16 180,8 200,9" fill="none" stroke="#5f7bff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="cl-panel-title">Market Intelligence <span class="cl-live">LIVE</span></div>
+              <div class="cl-news">
+                <div><span class="cl-news-tag">M&amp;A</span><span class="cl-news-src">Bloomberg · 07:42 AM</span></div>
+                <div class="cl-news-hl">Apollo Global Eyes $4.2B Leveraged Buyout of Tech Infrastructure Play</div>
+                <div class="cl-news-chg" style="color:#43D9A3;">+1.4%</div>
+              </div>
+              <div class="cl-news">
+                <div><span class="cl-news-tag">Rates</span><span class="cl-news-src">Reuters · 06:58 AM</span></div>
+                <div class="cl-news-hl">Fed Minutes Signal Caution on Rate Path as Core PCE Remains Sticky</div>
+                <div class="cl-news-chg" style="color:#E5484D;">−0.3%</div>
+              </div>
+            </div>
+            <div class="cl-col">
+              <div class="cl-panel-title">Morning AI Deal Signals <span class="cl-live">LIVE</span></div>
+              <div class="cl-signal">
+                <div class="cl-signal-top"><span class="cl-signal-co">Acme Corp</span><span class="cl-signal-conf">89% Confidence</span></div>
+                <div class="cl-signal-desc">Revolving credit utilization hit 89% — liquidity pressure building.</div>
+                <div class="cl-signal-foot"><span class="cl-signal-flag">FLAG: LIQUIDITY</span><span class="cl-signal-score">Ascend 88/100</span></div>
+              </div>
+              <div class="cl-signal">
+                <div class="cl-signal-top"><span class="cl-signal-co">Meridian Software</span><span class="cl-signal-conf">94% Confidence</span></div>
+                <div class="cl-signal-desc">Debt ratio anomaly — net leverage surged 3.2x YoY.</div>
+                <div class="cl-signal-foot"><span class="cl-signal-flag">FLAG: LEVERAGE</span><span class="cl-signal-score">Ascend 94/100</span></div>
+              </div>
+              <div class="cl-signal">
+                <div class="cl-signal-top"><span class="cl-signal-co">Crestline Energy</span><span class="cl-signal-conf">91% Confidence</span></div>
+                <div class="cl-signal-desc">Interest coverage fell below 1.5x for two consecutive quarters.</div>
+                <div class="cl-signal-foot"><span class="cl-signal-flag">FLAG: COVERAGE</span><span class="cl-signal-score">Ascend 91/100</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ai-card-body">
+        <div class="ai-card-tag">AI Tool · FinTech</div>
+        <div class="ai-card-name">Clarion</div>
+        <div class="ai-card-link">
+          View project
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 11.5l10-10M11.5 1.5H5.5M11.5 1.5v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ═══ FUN EXPERIMENTS (GAMES) ══════════════════════ -->
+<div class="games-wrap" data-fade>
+  <div class="games-header">
+    <p class="eyebrow">Games</p>
+    <h2 class="games-title">Fun Experiments</h2>
+    <p class="games-sub">Design trivia, number puzzles, and whatever else comes out of a late-night rabbit hole.</p>
+  </div>
+  <div class="games-grid">
+
+    <!-- UX Detective -->
+    <a href="ux-detective.html" class="ai-card" style="max-width:380px;">
+      <div class="ai-card-thumb" style="padding:0; min-height:240px;">
+        <div class="tnt-wrap">
+          <div class="tnt-q">?</div>
+          <div class="tnt-divider">
+            <div class="tnt-bar" style="width:48px; background:#DE1C59;"></div>
+            <div class="tnt-label">UX Detective</div>
+            <div class="tnt-bar" style="width:48px; background:#DE1C59;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ai-card-body">
+        <div class="ai-card-tag">Game · Design Trivia</div>
+        <div class="ai-card-name">UX Detective</div>
+        <div class="ai-card-desc">Test your UX knowledge with timed design trivia — can you crack the case?</div>
+        <div class="ai-card-link">
+          Play now
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 11.5l10-10M11.5 1.5H5.5M11.5 1.5v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- MergeBlast -->
+    <a href="mergeblast.html" class="ai-card" style="max-width:380px;">
+      <div class="ai-card-thumb" style="padding:0; min-height:240px;">
+        <div class="mbn-wrap">
+          <div class="mbn-grid">
+            <div class="mbn-tile" style="background:#7B5CE0;">2</div>
+            <div class="mbn-tile" style="background:#5CA8E0;">4</div>
+            <div class="mbn-tile" style="background:#E05C8A;">8</div>
+            <div class="mbn-tile" style="background:#E0A05C;">16</div>
+          </div>
+          <div class="mbn-bottom">
+            <div class="mbn-name">MergeBlast</div>
+            <div class="mbn-goal">MERGE · BLAST · REPEAT</div>
+          </div>
+        </div>
+      </div>
+      <div class="ai-card-body">
+        <div class="ai-card-tag">Game · Number Puzzle</div>
+        <div class="ai-card-name">MergeBlast</div>
+        <div class="ai-card-desc">Merge matching numbers, trigger chain blasts, and chase the high score.</div>
+        <div class="ai-card-link">
+          Play now
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 11.5l10-10M11.5 1.5H5.5M11.5 1.5v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ═══ FOOTER ════════════════════════════════ -->
+<footer>
+  <span>© 2025 Anisha Bhegade</span>
+  <div class="footer-links">
+    <a href="mailto:bhegade.anishaa@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/anisha-bhegade" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="Anishaa_Resume.pdf" target="_blank">Resume</a>
+  </div>
+</footer>
+
+<script>
+  // ─── Scroll reveal
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+
+  document.querySelectorAll('[data-fade]').forEach(el => {
+    if (el.closest('.page-hero')) {
+      const delay = parseInt(el.dataset.d || 0) * 120;
+      setTimeout(() => el.classList.add('in'), 80 + delay);
+    } else {
+      revealObs.observe(el);
+    }
+  });
+
+  // ─── Nav scroll state
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // ─── Nav active dot + subtitle on click
+  (function () {
+    const subtitleEl = document.getElementById('navSubtitle');
+    const items = document.querySelectorAll('.nav-right li[data-sub]');
+    const getHTML = (li) => {
+      const href = li.dataset.subHref;
+      const text = li.dataset.sub || '';
+      return href ? `<a href="${href}" target="_blank">${text}</a>` : text;
+    };
+    items.forEach(li => {
+      li.addEventListener('click', () => {
+        items.forEach(i => i.classList.remove('active'));
+        li.classList.add('active');
+        if (subtitleEl) {
+          subtitleEl.style.pointerEvents = li.dataset.subHref ? 'all' : 'none';
+          subtitleEl.innerHTML = getHTML(li);
+        }
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

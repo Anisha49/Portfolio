@@ -22,25 +22,49 @@
 
     /* NAV */
     nav {
-      position:sticky; top:0; z-index:200; height:60px;
-      background:rgba(249,249,247,0.92); backdrop-filter:blur(14px);
-      border-bottom:1px solid var(--border);
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: rgba(255,255,255,0.90);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(226,226,222,0.85);
+      border-radius: 999px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04);
+      transition: box-shadow 0.3s;
+      white-space: nowrap;
     }
+    nav.scrolled { box-shadow: 0 4px 28px rgba(0,0,0,0.11), 0 1px 4px rgba(0,0,0,0.06); }
     .nav-inner {
-      max-width:1160px; margin:0 auto; padding:0 40px; height:100%;
-      display:flex; align-items:center; justify-content:space-between;
+      display: flex; align-items: center; gap: 2px;
+      padding: 6px 6px 6px 20px;
+      height: auto; max-width: none; margin: 0;
     }
-    .nav-logo { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:19px; letter-spacing:-.5px; color:var(--text); text-decoration:none; }
+    .nav-logo { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:17px; letter-spacing:-.5px; color:var(--text); text-decoration:none; margin-right:8px; }
     .nav-logo em { font-style:normal; color:var(--accent); }
-    .nav-right { display:flex; align-items:center; gap:4px; list-style:none; }
-    .nav-right a { text-decoration:none; font-size:13.5px; font-weight:500; color:var(--text-2); padding:6px 14px; border-radius:var(--r-pill); transition:all .18s; }
-    .nav-right a:hover { color:var(--text); background:var(--surface); }
-    .nav-right a.active { color:var(--text); font-weight:600; }
-    .nav-right .cta { background:var(--accent); color:#fff !important; margin-left:6px; }
-    .nav-right .cta:hover { background:var(--accent-dk); }
+    .nav-right { display:flex; align-items:center; gap:0; list-style:none; }
+    .nav-right li { padding:8px 16px; border-radius:999px; transition:background 0.18s; position:relative; }
+    .nav-right li:hover { background:var(--surface); }
+    .nav-right li:hover .nav-title { color:var(--text); }
+    .nav-title { font-size:13px; font-weight:400; color:var(--text-2); text-decoration:none; display:block; }
+    .nav-right li.active .nav-title { color:var(--text); font-weight:500; }
+    .nav-right li.active::after {
+      content:''; position:absolute; bottom:5px;
+      left:50%; transform:translateX(-50%);
+      width:4px; height:4px; border-radius:50%; background:#E8A02D;
+    }
+    .nav-subtitle {
+      position:fixed; top:80px; left:50%; transform:translateX(-50%);
+      font-size:11.5px; font-weight:400; color:#6aab6a;
+      white-space:nowrap; z-index:199; pointer-events:none; transition:opacity 0.15s;
+    }
+    .nav-subtitle a { color:#6aab6a; text-decoration:none; pointer-events:all; }
+    .nav-subtitle a:hover { text-decoration:underline; }
+    @media(max-width:600px) { .nav-right { display:none; } .nav-subtitle { display:none; } }
 
     /* PAGE HERO */
-    .page-hero { max-width:1160px; margin:0 auto; padding:80px 40px 64px; display:grid; grid-template-columns:1fr auto; align-items:stretch; gap:40px; }
+    .page-hero { max-width:1160px; margin:0 auto; padding:140px 40px 64px; display:grid; grid-template-columns:1fr auto; align-items:stretch; gap:40px; }
     .page-hero-text { display:flex; flex-direction:column; justify-content:center; }
     .page-tag { display:inline-block; font-size:13.5px; font-weight:500; color:var(--text-2); margin-bottom:16px; }
     .page-hero h1 { font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(36px,5vw,64px); font-weight:800; letter-spacing:-2.5px; line-height:1.05; margin-bottom:20px; }
@@ -198,10 +222,17 @@
     .exp-item:first-child { padding-top:0; }
     .exp-item:last-child { border-bottom:none; padding-bottom:0; }
     .exp-logo { width:44px; height:44px; border-radius:10px; border:1px solid var(--border); background:var(--white); display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; }
-    .exp-logo img { width:100%; height:100%; object-fit:contain; padding:4px; }
+    .exp-logo img { width:110%; height:110%; object-fit:cover; padding:0; margin:-5%; }
     .exp-company { font-size:15px; font-weight:700; color:var(--text); letter-spacing:-.2px; margin-bottom:2px; }
     .exp-role { font-size:13px; color:var(--text-3); line-height:1.5; }
     .exp-date { font-size:12.5px; color:var(--text-3); white-space:nowrap; text-align:right; }
+    /* Timeline connector for same-company entries */
+    .exp-item.connected { border-bottom:none; }
+    .exp-logo-col { position:relative; width:44px; height:44px; flex-shrink:0; }
+    .exp-connector {
+      position:absolute; top:calc(100% + 6px); left:50%; transform:translateX(-50%);
+      width:2px; height:28px; background:var(--border); border-radius:2px;
+    }
     /* Education cards */
     .edu-cards { display:flex; flex-direction:column; gap:10px; }
     .edu-card { background:var(--bg); border:1px solid var(--border); border-radius:var(--r-xl); padding:22px 26px; }
@@ -305,7 +336,6 @@
     .footer-links { display:flex; gap:22px; }
 
     @media(max-width:960px) {
-      .nav-inner { padding:0 20px; }
       .page-hero,.page-body,.contact-block { padding-left:24px; padding-right:24px; }
       footer { padding-left:24px; padding-right:24px; }
       .page-hero { grid-template-columns:1fr; }
@@ -321,7 +351,6 @@
       .contact-row { gap:24px; }
     }
     @media(max-width:600px) {
-      .nav-inner { padding:0 16px; }
       .page-hero,.page-body,.contact-block { padding-left:16px; padding-right:16px; }
       footer { padding-left:16px; padding-right:16px; flex-direction:column; gap:12px; text-align:center; }
       .nav-right .hide-sm { display:none; }
@@ -372,19 +401,33 @@
     .made-tagline-sm { font-size:14px; color:#6161A2; margin-bottom:4px; opacity:0.7; }
     .made-tagline-lg { font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(28px,3.5vw,46px); font-weight:800; font-style:italic; color:#6161A2; letter-spacing:-1px; line-height:1.1; }
 
-    .hamburger { display:none; flex-direction:column; justify-content:center; gap:5px; width:36px; height:36px; background:none; border:none; cursor:pointer; padding:4px; border-radius:var(--r-sm); }
-    .hamburger span { display:block; height:2px; background:var(--text); border-radius:2px; transition:all 0.25s ease; }
-    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity:0; }
-    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
-    .mobile-menu { display:none; position:fixed; inset:60px 0 0 0; z-index:199; background:rgba(249,249,247,0.97); backdrop-filter:blur(16px); flex-direction:column; padding:32px 24px; gap:8px; }
+    .nav-menu-btn {
+      display:none; background:var(--surface); border:none; border-radius:999px;
+      color:var(--text-2); font-size:13px; font-weight:500; font-family:'Inter',sans-serif;
+      padding:7px 18px; cursor:pointer; transition:background 0.18s; white-space:nowrap;
+    }
+    .nav-menu-btn:hover { background:var(--border); color:var(--text); }
+    .mobile-menu {
+      display:none; position:fixed;
+      top:76px; left:20px; right:20px;
+      z-index:199;
+      background:rgba(255,255,255,0.96); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+      border:1px solid rgba(226,226,222,0.85); border-radius:20px;
+      box-shadow:0 8px 32px rgba(0,0,0,0.10);
+      flex-direction:column; padding:8px;
+    }
     .mobile-menu.open { display:flex; }
-    .mobile-menu a { font-size:20px; font-weight:600; color:var(--text); text-decoration:none; padding:14px 0; border-bottom:1px solid var(--border); transition:color 0.18s; }
-    .mobile-menu a:last-child { border-bottom:none; }
-    .mobile-menu a:hover { color:#6161A2; }
-    .mobile-menu .mob-cta { margin-top:16px; background:#6161A2; color:#fff; text-align:center; padding:16px; border-radius:var(--r-pill); font-size:16px; border-bottom:none; }
-    .mobile-menu .mob-cta:hover { background:#4E4E84; color:#fff; }
-    @media(max-width:600px) { .hamburger { display:flex; } .nav-right .hide-sm { display:none; } }
+    .mobile-menu a { font-size:15px; font-weight:400; color:var(--text-2); text-decoration:none; padding:13px 16px; border-radius:12px; text-align:center; transition:background 0.18s,color 0.18s; }
+    .mobile-menu a:hover { background:var(--surface); color:var(--text); }
+    .mobile-menu .mob-cta { margin-top:4px; background:var(--text); color:#fff; text-align:center; padding:13px 16px; border-radius:12px; font-size:15px; font-weight:500; }
+    .mobile-menu .mob-cta:hover { background:var(--accent); color:#fff; }
+    @media(max-width:600px) {
+      nav { left:20px; right:20px; transform:none; }
+      .nav-inner { justify-content:space-between; padding:7px 7px 7px 18px; }
+      .nav-menu-btn { display:block; }
+      .nav-right { display:none; }
+      .nav-subtitle { display:none; }
+    }
   </style>
 </head>
 <body>
@@ -394,21 +437,47 @@
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">Anisha<em>.</em></a>
     <ul class="nav-right">
-      <li><a href="index.html#work" class="hide-sm">Work</a></li>
-      <li><a href="about.html" class="active hide-sm">About</a></li>
-      <li><a href="anisha.pdf" target="_blank" class="cta hide-sm">Resume</a></li>
+      <li data-sub="a quick look at my process"><a href="index.html" class="nav-title">Home</a></li>
+      <li data-sub="recent projects and outcomes"><a href="index.html#work" class="nav-title">Work</a></li>
+      <li data-sub="fun experiments"><a href="playground.html" class="nav-title">Playground</a></li>
+      <li class="active" data-sub="read my resume ↗" data-sub-href="Anishaa_Resume.pdf"><a href="about.html" class="nav-title">About</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="nav-menu-btn" id="hamburger" aria-label="Menu">Menu</button>
   </div>
 </nav>
+<div class="nav-subtitle"><a href="Anishaa_Resume.pdf" target="_blank">read my resume ↗</a></div>
 <div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
   <a href="index.html#work">Work</a>
+  <a href="playground.html">Playground</a>
   <a href="about.html">About</a>
-  <a href="anisha.pdf" target="_blank" class="mob-cta">Resume</a>
+  <a href="Anishaa_Resume.pdf" target="_blank" class="mob-cta">Resume</a>
 </div>
 <script>
   const btn=document.getElementById('hamburger'),menu=document.getElementById('mobile-menu');
-  btn.addEventListener('click',()=>{ btn.classList.toggle('open'); menu.classList.toggle('open'); });
+  btn.addEventListener('click',()=>{ const isOpen=menu.classList.toggle('open'); btn.textContent=isOpen?'Close':'Menu'; });
+  window.addEventListener('scroll',()=>{ document.querySelector('nav').classList.toggle('scrolled',window.scrollY>40); },{passive:true});
+
+  // ─── Nav active dot + subtitle on click
+  (function () {
+    const subtitleEl = document.querySelector('.nav-subtitle');
+    const items = document.querySelectorAll('.nav-right li[data-sub]');
+    const getHTML = (li) => {
+      const href = li.dataset.subHref;
+      const text = li.dataset.sub || '';
+      return href ? `<a href="${href}" target="_blank">${text}</a>` : text;
+    };
+    items.forEach(li => {
+      li.addEventListener('click', () => {
+        items.forEach(i => i.classList.remove('active'));
+        li.classList.add('active');
+        if (subtitleEl) {
+          subtitleEl.style.pointerEvents = li.dataset.subHref ? 'all' : 'none';
+          subtitleEl.innerHTML = getHTML(li);
+        }
+      });
+    });
+  })();
 </script>
 
 <!-- PAGE HERO -->
@@ -417,9 +486,9 @@
     <h1>The designer<br>behind the work<em style="color:var(--accent)">.</em></h1>
     <p class="page-hero-sub">I'm Anisha, a UX Designer. My job? turn complexity into simplicity !!<br><br>My journey didn't start in a design studio, it started in the world of logic and code during my Computer Science degree. While I loved the "how" of technology, I got curious about the "why", leading me to pivot from writing code to designing the human experiences behind it.<br><br>When something I've designed makes a person's day a little easier, that's the win. That's what keeps me at it.</p>
     <div class="hero-links">
-      <a href="anisha.pdf" target="_blank" class="btn btn-outline-fill">Resume ↗</a>
+      <a href="Anishaa_Resume.pdf" target="_blank" class="btn btn-outline-fill">Resume ↗</a>
       <a href="https://www.linkedin.com/in/anisha-bhegade" target="_blank" class="btn btn-outline-fill">LinkedIn ↗</a>
-      <a href="mailto:anishaa.bhegade@gmail.com" class="btn btn-outline-fill">anishaa.bhegade@gmail.com</a>
+      <a href="mailto:bhegade.anishaa@gmail.com" class="btn btn-outline-fill">bhegade.anishaa@gmail.com</a>
     </div>
     <div class="toolkit-wrap">
       <p class="toolkit-label">Current toolkit</p>
@@ -474,24 +543,38 @@
 
       <div class="exp-item">
         <div class="exp-logo">
-          <img src="state-street-logo.png" alt="State Street" />
+          <img src="Square.png" alt="Square" />
         </div>
         <div class="exp-info">
-          <div class="exp-company">State Street</div>
+          <div class="exp-company">Square</div>
           <div class="exp-role">Product Designer</div>
         </div>
         <div class="exp-date">2025 – Present</div>
       </div>
 
-      <div class="exp-item">
-        <div class="exp-logo">
-          <img src="persistent-logo.png" alt="Persistent Systems" />
+      <div class="exp-item connected">
+        <div class="exp-logo-col">
+          <div class="exp-logo">
+            <img src="virtusa.jpeg" alt="Virtusa" />
+          </div>
+          <div class="exp-connector"></div>
         </div>
         <div class="exp-info">
-          <div class="exp-company">Persistent Systems</div>
-          <div class="exp-role">UX / UI Designer</div>
+          <div class="exp-company">Virtusa</div>
+          <div class="exp-role">UX Designer</div>
         </div>
-        <div class="exp-date">2021 – 2023</div>
+        <div class="exp-date">2022 – 2023</div>
+      </div>
+
+      <div class="exp-item continuation">
+        <div class="exp-logo">
+          <img src="virtusa.jpeg" alt="Virtusa" />
+        </div>
+        <div class="exp-info">
+          <div class="exp-company">Virtusa</div>
+          <div class="exp-role">UX Design Intern</div>
+        </div>
+        <div class="exp-date">2021 – 2022</div>
       </div>
 
     </div>
@@ -560,7 +643,7 @@
   <div class="contact-list" data-fade data-d="1">
 
     <!-- Email -->
-    <a href="mailto:anishaa.bhegade@gmail.com" class="contact-row">
+    <a href="mailto:bhegade.anishaa@gmail.com" class="contact-row">
       <div class="contact-row-left">
         <div class="contact-icon">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1.5" y="3.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 6l7.5 5 7.5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
@@ -568,7 +651,7 @@
         <span class="contact-label">Email</span>
       </div>
       <div class="contact-row-right">
-        anishaa.bhegade@gmail.com
+        bhegade.anishaa@gmail.com
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 11.5l10-10M11.5 1.5H5.5M11.5 1.5v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
     </a>
