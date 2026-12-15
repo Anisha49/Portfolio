@@ -12,8 +12,8 @@
     :root {
       --bg:#F9F9F7; --white:#FFFFFF; --surface:#F3F1EF; --surface-2:#EBE8E5;
       --text:#111111; --text-2:#555555; --text-3:#999999;
-      --accent:#6161A2; --accent-dk:#4E4E84;
-      --accent-light:#EDEDF6; --accent-mid:#A4A4CC;
+      --accent:#2E5A7A; --accent-dk:#234660;
+      --accent-light:#EAEFF3; --accent-mid:#ABBDCA;
       --border:#E2E2DE;
       --r-sm:8px; --r-md:14px; --r-lg:20px; --r-xl:28px; --r-pill:999px;
     }
@@ -129,8 +129,6 @@
       .screens-grid { display:flex; flex-wrap:nowrap; overflow-x:auto; gap:12px; row-gap:0; }
       .screen-item { flex-shrink:0; }
       .screen-item img { width:auto; height:220px; }
-      .contact-inner-wrap { flex-direction:column; gap:32px; padding:32px 24px; }
-      .contact-row { gap:24px; }
     }
     @media(max-width:480px) {
       .nav-inner { padding:0 16px; }
@@ -142,34 +140,6 @@
 
     /* ─── CONTACT ─── */
     .contact-block { max-width: 1160px; margin: 0 auto; padding: 0 40px 100px; }
-    .contact-inner-wrap {
-      display: flex; align-items: center; gap: 80px;
-      border: 1px solid var(--border); border-radius: 28px;
-      padding: 56px 64px;
-    }
-    .contact-heading {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(32px, 3.8vw, 52px); font-weight: 800;
-      letter-spacing: -1.5px; line-height: 1.1; color: var(--text);
-      flex: 1; min-width: 260px;
-    }
-    .contact-right { flex: 1; }
-    .contact-list { display: flex; flex-direction: column; }
-    .contact-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 18px 20px; border-radius: 10px;
-      text-decoration: none; color: inherit;
-      transition: background 0.18s;
-    }
-    .contact-row:hover { background: var(--surface); }
-    .contact-row-left { display: flex; align-items: center; gap: 14px; }
-    .contact-icon {
-      width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
-      color: var(--text-2);
-    }
-    .contact-label { font-size: 14px; font-weight: 500; color: var(--text); }
-    .contact-row-right { display: flex; align-items: center; gap: 8px; color: var(--text-3); font-size: 13px; }
-    .contact-row-right svg { color: var(--text-3); }
 
     .hamburger { display:none; flex-direction:column; justify-content:center; gap:5px; width:36px; height:36px; background:none; border:none; cursor:pointer; padding:4px; border-radius:var(--r-sm); }
     .hamburger span { display:block; height:2px; background:var(--text); border-radius:2px; transition:all 0.25s ease; }
@@ -180,11 +150,42 @@
     .mobile-menu.open { display:flex; }
     .mobile-menu a { font-size:20px; font-weight:600; color:var(--text); text-decoration:none; padding:14px 0; border-bottom:1px solid var(--border); transition:color 0.18s; }
     .mobile-menu a:last-child { border-bottom:none; }
-    .mobile-menu a:hover { color:#6161A2; }
-    .mobile-menu .mob-cta { margin-top:16px; background:#6161A2; color:#fff; text-align:center; padding:16px; border-radius:var(--r-pill); font-size:16px; border-bottom:none; }
-    .mobile-menu .mob-cta:hover { background:#4E4E84; color:#fff; }
+    .mobile-menu a:hover { color:#2E5A7A; }
+    .mobile-menu .mob-cta { margin-top:16px; background:#2E5A7A; color:#fff; text-align:center; padding:16px; border-radius:var(--r-pill); font-size:16px; border-bottom:none; }
+    .mobile-menu .mob-cta:hover { background:#234660; color:#fff; }
     @media(max-width:600px) { .hamburger { display:flex; } }
-  </style>
+  
+    /* ── READING PROGRESS BAR ── */
+    .progress { position:fixed; top:60px; left:0; right:0; height:3px; z-index:201; pointer-events:none; }
+    .progress i { display:block; height:100%; background:var(--accent); transform-origin:0 50%; transform:scaleX(0); }
+  
+    /* ── CONTACT CARD ── */
+    .cb { display:grid; grid-template-columns:1.15fr 1fr; gap:56px; align-items:center; background:#F0F0ED; border:1px solid rgba(17,17,17,.05); border-radius:24px; padding:46px 44px; }
+    .cb-eye { font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--text-2); margin-bottom:16px; }
+    .cb h2 { font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(26px,3vw,34px); font-weight:800; letter-spacing:-1px; line-height:1.12; color:var(--text); margin:0 0 22px; max-width:460px; }
+    .cb-mail { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .cb-mail a { font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(14px,1.4vw,16px); font-weight:700; letter-spacing:-.2px; color:var(--text); text-decoration:none; border-bottom:1px solid rgba(17,17,17,.4); padding-bottom:2px; overflow-wrap:anywhere; transition:border-color .18s; }
+    .cb-mail a:hover { border-bottom-color:var(--text); }
+    .cb-copy { display:inline-flex; align-items:center; gap:6px; font:600 12px 'Inter',sans-serif; color:var(--text); background:#F8F8F6; border:1px solid #D9D9D4; border-radius:8px; padding:7px 11px; cursor:pointer; transition:background .18s,border-color .18s,color .18s; }
+    .cb-copy:hover { background:#fff; border-color:#BDBDB6; }
+    .cb-copy.ok { background:#fff; color:#1F7A44; border-color:#A9D3B9; }
+    .cb-copy:focus-visible, .cb-mail a:focus-visible, .cb-row:focus-visible { outline:2px solid var(--text); outline-offset:3px; }
+    .cb-links { display:flex; flex-direction:column; }
+    .cb-row { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:17px 6px; text-decoration:none; color:inherit; border-top:1px solid #DCDCD6; }
+    .cb-row:first-child { border-top:none; }
+    .cb-row b { display:block; font-size:15px; font-weight:600; color:var(--text); }
+    .cb-s { display:block; font-size:12.5px; color:var(--text-2); margin-top:2px; line-height:1.45; }
+    .cb-ar { flex-shrink:0; color:var(--text-2); transition:transform .22s ease,color .18s; }
+    .cb-row:hover .cb-ar { color:var(--text); transform:translateX(3px); }
+    .cb-row:hover .cb-ar.ext { transform:translate(2px,-2px); }
+    @media (max-width:860px) {
+      .cb { grid-template-columns:1fr; gap:26px; padding:34px 26px; }
+      .cb h2 { max-width:none; }
+    }
+    @media (max-width:480px) {
+      .cb { padding:28px 20px; border-radius:20px; }
+    }
+</style>
 </head>
 <body>
 
@@ -198,10 +199,11 @@
     <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
+<div class="progress" aria-hidden="true"><i></i></div>
 <div class="mobile-menu" id="mobile-menu">
   <a href="index.html">Work</a>
   <a href="about.html">About</a>
-  <a href="anisha.pdf" target="_blank" class="mob-cta">Resume</a>
+  <a href="Anisha_Resume.pdf" target="_blank" class="mob-cta">Resume</a>
 </div>
 <script>
   const btn=document.getElementById('hamburger'),menu=document.getElementById('mobile-menu');
@@ -432,56 +434,29 @@
 
 <!-- ═══ CONTACT ════════════════════════════════════ -->
 <div class="contact-block" id="contact">
-  <div class="contact-inner-wrap">
-    <h2 class="contact-heading" data-fade>Let's build something meaningful together.</h2>
-    <div class="contact-right">
-  <div class="contact-list" data-fade data-d="1">
-
-    <!-- Email -->
-    <a href="mailto:anishaa.bhegade@gmail.com" class="contact-row">
-      <div class="contact-row-left">
-        <div class="contact-icon">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1.5" y="3.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 6l7.5 5 7.5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        </div>
-        <span class="contact-label">Email</span>
+  <div class="cb" data-fade>
+    <div class="cb-main">
+      <div class="cb-eye">Get in touch</div>
+      <h2>Let's build something meaningful together.</h2>
+      <div class="cb-mail">
+        <a href="mailto:bhegade.anishaa@gmail.com">bhegade.anishaa@gmail.com</a>
+        <button type="button" class="cb-copy" data-copy="bhegade.anishaa@gmail.com" aria-label="Copy email address">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="4.5" y="4.5" width="7.5" height="7.5" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 2.5H4.1A1.6 1.6 0 002.5 4.1v5.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span class="cb-copy-t" aria-live="polite">Copy</span>
+        </button>
       </div>
-      <div class="contact-row-right">
-        anishaa.bhegade@gmail.com
-        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 11.5l10-10M11.5 1.5H5.5M11.5 1.5v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-    </a>
-
-    <!-- LinkedIn -->
-    <a href="https://www.linkedin.com/in/anisha-bhegade" target="_blank" rel="noopener" class="contact-row">
-      <div class="contact-row-left">
-        <div class="contact-icon">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke="currentColor" stroke-width="1.4"/><path d="M5 7.5V13M5 5v.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M8.5 13v-3a2 2 0 014 0v3M8.5 7.5V13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <span class="contact-label">LinkedIn</span>
-      </div>
-      <div class="contact-row-right">
-        /in/anisha-bhegade
-        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 11.5l10-10M11.5 1.5H5.5M11.5 1.5v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-    </a>
-
-    <!-- Behance -->
-    <a href="https://www.behance.net/anishabhegade" target="_blank" rel="noopener" class="contact-row">
-      <div class="contact-row-left">
-        <div class="contact-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M2 7h7c2 0 3.5 1 3.5 3S10 13 8 13H2V7zm0 6h7.5c2.5 0 4 1.2 4 3.2S11.5 19 9 19H2v-6z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M14 10h8M16 7h4M14.5 15.5c0-2.5 2-4 4-4 2.2 0 4 1.5 4 4H14.5zm0 0c0 2 1.5 3.5 4 3.5 1.5 0 2.5-.5 3-1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <span class="contact-label">Behance</span>
-      </div>
-      <div class="contact-row-right">
-        /anishabhegade
-        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 11.5l10-10M11.5 1.5H5.5M11.5 1.5v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-    </a>
-
     </div>
-    </div><!-- .contact-right -->
-  </div><!-- .contact-inner-wrap -->
+    <div class="cb-links">
+      <a class="cb-row" href="https://www.linkedin.com/in/anisha-bhegade" target="_blank" rel="noopener">
+        <span><b>LinkedIn</b><span class="cb-s">linkedin.com/in/anisha-bhegade</span></span>
+        <svg class="cb-ar ext" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H5.2M11 3v5.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="cb-row" href="Anisha_Resume.pdf" target="_blank" rel="noopener">
+        <span><b>Resume</b><span class="cb-s">Experience and skills, in one place</span></span>
+        <svg class="cb-ar" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -489,6 +464,35 @@
     entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
   }, { threshold:0.1, rootMargin:'0px 0px -32px 0px' });
   document.querySelectorAll('[data-fade]').forEach(el => obs.observe(el));
+</script>
+<script>
+  (function () {
+    var bar = document.querySelector('.progress i'), ticking = false;
+    function update() {
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0) + ')';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+<script>
+  (function () {
+    var b = document.querySelector('.cb-copy'); if (!b) return;
+    var t = b.querySelector('.cb-copy-t'), val = b.getAttribute('data-copy');
+    function done() { b.classList.add('ok'); t.textContent = 'Copied'; setTimeout(function () { b.classList.remove('ok'); t.textContent = 'Copy'; }, 1800); }
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = val; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+      document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).then(done, fallback); else fallback();
+    });
+  })();
 </script>
 </body>
 </html>
