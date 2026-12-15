@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtusa Digital Onboarding — Anisha Bhegade</title>
+  <meta name="description" content="Designing a private bank's mobile account opening in India, with document upload and a video KYC call with a bank agent, as a UX design intern at Virtusa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>*,*::before,*::after{box-sizing:border-box; margin:0; padding:0;}
+:root{--bg:#F9F9F7; --white:#FFFFFF; --surface:#F3F1EF; --surface-2:#EBE8E5;
+      --text:#111111; --text-2:#555555; --text-3:#999999; --text-cap:#777777;
+      --accent:#243B6B; --accent-dk:#18284B;
+      --accent-light:#EAEEF7; --accent-mid:#B9C4E0;
+      --border:#E2E2DE;
+      --r-sm:8px; --r-md:14px; --r-lg:20px; --r-xl:28px; --r-pill:999px;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased;}
+nav{position:sticky; top:0; z-index:200; height:60px; background:rgba(249,249,247,0.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--border);}
+.nav-inner{max-width:1160px; margin:0 auto; padding:0 40px; height:100%; display:flex; align-items:center; justify-content:space-between;}
+.nav-back{display:flex; align-items:center; gap:8px; text-decoration:none; font-size:13.5px; font-weight:500; color:var(--text-2); transition:color .18s;}
+.nav-back:hover{color:var(--text);}
+.nav-logo{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:18px; letter-spacing:-.5px; color:var(--text); text-decoration:none;}
+.nav-logo em{font-style:normal; color:var(--accent);}
+.cs-hero{max-width:1160px; margin:0 auto; padding:80px 40px 64px;}
+.cs-tag{display:inline-flex; align-items:center; gap:6px; background:var(--accent-light); border:1px solid var(--accent-mid); border-radius:var(--r-pill); padding:4px 14px; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin-bottom:24px;}
+.cs-hero h1{font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(36px,5vw,68px); font-weight:800; letter-spacing:-2.5px; line-height:1.05; margin-bottom:20px;}
+.cs-hero-sub{font-size:17px; color:var(--text-2); line-height:1.7; max-width:660px; margin-bottom:48px;}
+.cs-meta{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden;}
+.cs-meta-item{background:var(--white); padding:20px 24px;}
+.cs-meta-label{font-size:10.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--text-3); margin-bottom:6px;}
+.cs-meta-value{font-size:14.5px; font-weight:600; color:var(--text); line-height:1.4;}
+.cs-cover{max-width:1160px; margin:0 auto; padding:0 40px 72px;}
+.cs-body{max-width:1160px; margin:0 auto; padding:0 40px 96px;}
+.cs-section{margin-bottom:72px;}
+.cs-section:last-child{margin-bottom:0;}
+.eyebrow{font-size:11px; font-weight:700; letter-spacing:1.8px; text-transform:uppercase; color:var(--accent); margin-bottom:12px; display:block;}
+.cs-h2{font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(24px,3vw,36px); font-weight:800; letter-spacing:-1px; line-height:1.1; margin-bottom:20px;}
+.cs-p{font-size:15.5px; color:var(--text-2); line-height:1.78; margin-bottom:16px; max-width:760px;}
+.cs-p strong{color:var(--text); font-weight:600;}
+.cs-p:last-child{margin-bottom:0;}
+.callout{background:var(--accent-light); border-left:3px solid var(--accent); border-radius:0 var(--r-md) var(--r-md) 0; padding:20px 24px; margin:28px 0;}
+.callout p{font-size:15px; color:var(--text); line-height:1.65; font-weight:500; max-width:760px;}
+.pain-grid{display:grid; grid-template-columns:repeat(4,1fr); margin-top:28px; border-top:2px solid var(--text);}
+.pain-card{padding:26px 28px 6px 0;}
+.pain-card + .pain-card{padding-left:28px; border-left:1px solid var(--border);}
+.pain-num{font-family:'Bricolage Grotesque',sans-serif; font-size:44px; font-weight:800; font-style:italic; letter-spacing:-2px; line-height:1; color:var(--accent); margin-bottom:18px;}
+.pain-title{font-family:'Bricolage Grotesque',sans-serif; font-size:19px; font-weight:700; letter-spacing:-.4px; line-height:1.25; color:var(--text); margin-bottom:10px;}
+.pain-desc{font-size:14px; color:var(--text-2); line-height:1.65;}
+.research-stat{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:20px;}
+.rstat{background:var(--white); border:1px solid var(--border); border-radius:var(--r-lg); padding:22px;}
+.rstat-num{font-family:'Bricolage Grotesque',sans-serif; font-size:40px; font-weight:800; letter-spacing:-1.5px; color:var(--text); line-height:1; margin-bottom:8px;}
+.rstat-num b{color:var(--accent); font-weight:inherit;}
+.rstat-label{font-size:13px; color:var(--text-2); line-height:1.5;}
+.hs{display:flex; margin-top:28px; background:var(--white); border:1px solid var(--border); border-radius:var(--r-xl); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin;}
+.hs-item{position:relative; flex:1 0 0; min-width:250px; padding:28px 30px 32px; border-left:1px solid var(--border); scroll-snap-align:start; transition:background .2s;}
+.hs-item:first-child{border-left:none;}
+.hs-item:hover{background:var(--accent-light);}
+.hs-item:not(:last-child)::after{content:'\2192'; position:absolute; top:22px; right:-15px; z-index:1; width:30px; height:30px; border-radius:50%; background:var(--white); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:13px; color:var(--text-2);}
+.hs-num{font-family:'Bricolage Grotesque',sans-serif; font-style:italic; font-weight:800; font-size:15px; letter-spacing:-.3px; color:var(--accent); margin-bottom:34px;}
+.hs-title{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:24px; letter-spacing:-.8px; line-height:1.15; color:var(--text); margin-bottom:10px;}
+.hs-text{font-size:14px; color:var(--text-2); line-height:1.65;}
+.quote-block{background:var(--white); border:1px solid var(--border); border-radius:var(--r-xl); padding:36px 40px; margin-top:20px;}
+.quote-text{font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(18px,2.5vw,24px); font-weight:600; letter-spacing:-.3px; line-height:1.4; color:var(--text); margin-bottom:16px;}
+.quote-text::before{content:'"'; color:var(--accent-mid);}
+.quote-text::after{content:'"'; color:var(--accent-mid);}
+.quote-attr{font-size:13px; color:var(--text-3);}
+figure.illus{margin-top:24px;}
+figcaption{font-size:12px; color:var(--text-cap); line-height:1.5; margin-top:10px;}
+.illus-stage{background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); padding:28px;}
+.journey{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:20px;}
+.j-chip{display:inline-flex; align-items:center; gap:8px; background:var(--white); border:1px solid var(--border); border-radius:var(--r-pill); padding:8px 16px 8px 10px; font-size:13px; font-weight:600; color:var(--text);}
+.j-chip i{font-style:normal; width:20px; height:20px; border-radius:50%; background:var(--surface); display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:700; color:var(--text-2);}
+.j-chip.fail{border-color:var(--accent-mid); background:var(--accent-light);}
+.j-chip.fail i{background:var(--accent); color:#fff;}
+.j-chip.ok{border-color:var(--text);}
+.j-chip.ok i{background:var(--text); color:#fff;}
+.j-arr{color:var(--text-3); font-size:14px;}
+.w-ref{color:var(--text-3); font-variant-numeric:tabular-nums;}
+.w-type,.w-stat{color:var(--text-2);}
+.w-amt{font-weight:600; font-variant-numeric:tabular-nums;}
+.w-act{text-align:right;}
+@container (max-width:859px){.w-ref,.w-type{display:none;}
+
+    }
+.next-project{border-top:1px solid var(--border); padding-top:48px; margin-top:72px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;}
+.next-label{font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-3); margin-bottom:8px;}
+.next-title{font-family:'Bricolage Grotesque',sans-serif; font-size:24px; font-weight:800; letter-spacing:-.5px; color:var(--text);}
+.next-link{display:inline-flex; align-items:center; gap:8px; background:var(--text); color:#fff; padding:13px 24px; border-radius:var(--r-pill); font-size:14px; font-weight:500; text-decoration:none; transition:all .2s; white-space:nowrap;}
+.next-link:hover{background:var(--accent); transform:translateY(-1px);}
+[data-fade]{opacity:0; transform:translateY(18px); transition:opacity .6s ease,transform .6s ease;}
+[data-fade].in{opacity:1; transform:none;}
+[data-fade][data-d="1"]{transition-delay:.08s;}
+[data-fade][data-d="2"]{transition-delay:.16s;}
+@media (prefers-reduced-motion:reduce){[data-fade]{opacity:1; transform:none; transition:none;}
+ }
+.contact-block{max-width:1160px; margin:0 auto; padding:0 40px 100px;}
+.hamburger{display:none; flex-direction:column; justify-content:center; gap:5px; width:36px; height:36px; background:none; border:none; cursor:pointer; padding:4px; border-radius:var(--r-sm);}
+.hamburger span{display:block; height:2px; background:var(--text); border-radius:2px; transition:all 0.25s ease;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none; position:fixed; inset:60px 0 0 0; z-index:199; background:rgba(249,249,247,0.97); backdrop-filter:blur(16px); flex-direction:column; padding:32px 24px; gap:8px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-size:20px; font-weight:600; color:var(--text); text-decoration:none; padding:14px 0; border-bottom:1px solid var(--border); transition:color 0.18s;}
+.mobile-menu a:last-child{border-bottom:none;}
+.mobile-menu a:hover{color:var(--accent);}
+@media(max-width:600px){.hamburger{display:flex;}
+ }
+@media(max-width:1000px){.pain-grid{grid-template-columns:1fr 1fr;}
+.pain-card:nth-child(odd){padding-left:0; border-left:none;}
+.pain-card:nth-child(even){padding-left:28px; border-left:1px solid var(--border);}
+.pain-card:nth-child(n+3){border-top:1px solid var(--border); margin-top:22px; padding-top:26px;}
+
+    }
+@media(max-width:768px){.nav-inner{padding:0 20px;}
+.cs-hero,.cs-cover,.cs-body{padding-left:20px; padding-right:20px;}
+.cs-hero{padding-top:48px; padding-bottom:40px;}
+.cs-meta{grid-template-columns:1fr 1fr;}
+.pain-grid,.research-stat{grid-template-columns:1fr;}
+.pain-card,.pain-card:nth-child(even),.pain-card:nth-child(odd){padding:22px 0 8px; margin-top:0; border-left:none;}
+.pain-card + .pain-card{border-top:1px solid var(--border);}
+.contact-block{padding-left:20px; padding-right:20px;}
+.quote-block{padding:28px 24px;}
+
+    }
+@media(max-width:480px){.nav-inner{padding:0 16px;}
+.cs-hero,.cs-cover,.cs-body{padding-left:16px; padding-right:16px;}
+.cs-meta{grid-template-columns:1fr;}
+.cs-hero h1{letter-spacing:-1.5px;}
+.contact-block{padding-left:16px; padding-right:16px;}
+
+    }
+@keyframes ph-ping{ 0% { box-shadow:0 0 0 0 var(--ping); } 70%, 100% { box-shadow:0 0 0 calc(10*var(--u)) transparent; } }
+@keyframes ph-draw{ to { stroke-dashoffset:0; } }
+section[id]{scroll-margin-top:96px;}
+.cs-layout{max-width:1160px; margin:0 auto; padding:0 40px 96px; display:grid; grid-template-columns:190px minmax(0,1fr); gap:56px;}
+.cs-main{min-width:0;}
+.cs-main > .cs-section{margin-bottom:72px;}
+.rail{position:sticky; top:96px; align-self:start;}
+.rail-t{font-size:10.5px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--text-3); margin-bottom:14px;}
+.rail a{display:block; padding:7px 0 7px 14px; border-left:2px solid var(--border); font-size:13px; font-weight:500; line-height:1.35; color:var(--text-3); text-decoration:none; transition:color .2s, border-color .2s, padding-left .2s;}
+.rail a:hover{color:var(--text);}
+.rail a.on{color:var(--text); font-weight:600; border-left-color:var(--accent); padding-left:18px;}
+.rail a.sub{padding-left:26px; font-size:12.5px;}
+.rail a.sub.on{padding-left:30px;}
+.brief{border-top:2px solid var(--text); margin-top:8px;}
+.brief-row{display:grid; grid-template-columns:130px minmax(0,1fr); gap:32px; padding:22px 0; border-bottom:1px solid var(--border);}
+.brief-l{padding-top:3px; font-size:11px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--accent);}
+.brief-r{font-size:15.5px; color:var(--text-2); line-height:1.72;}
+.brief-r strong{color:var(--text); font-weight:600;}
+.tools{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;}
+.tool{padding:4px 12px; border-radius:999px; background:var(--accent-light); border:1px solid var(--accent-mid); color:var(--accent-dk); font-size:12.5px; font-weight:600;}
+.split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:40px; align-items:start;}
+.split .cs-p{max-width:none;}
+.split.rev > :first-child{order:2;}
+.chat-stage{margin:0; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); padding:24px;}
+.dec{padding:52px 0 8px; margin-bottom:40px; border-top:1px solid var(--border);}
+.dec-intro{margin-bottom:28px !important;}
+.dec-head{display:flex; align-items:baseline; gap:18px; margin-bottom:20px;}
+.dec-n{flex-shrink:0; font-family:'Bricolage Grotesque',sans-serif; font-style:italic; font-weight:800; font-size:44px; letter-spacing:-2px; line-height:1; color:var(--accent);}
+.dec-t{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(22px,2.6vw,30px); letter-spacing:-.9px; line-height:1.12;}
+.res{background:#0B0B0C; color:#fff; padding:96px 0 104px; scroll-margin-top:60px;}
+.res-in{max-width:1160px; margin:0 auto; padding:0 40px;}
+.res-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:end; padding-bottom:56px; border-bottom:1px solid rgba(255,255,255,.14);}
+.res-num{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(88px,13vw,168px); letter-spacing:-6px; line-height:.9; color:#fff;}
+.res-num b{color:#6EA8FF; font-weight:inherit;}
+.res-lab{margin-top:18px; max-width:430px; font-size:15.5px; color:#A6A6AB; line-height:1.6;}
+.res-item{padding:20px 0; border-top:1px solid rgba(255,255,255,.14);}
+.res-item:first-child{border-top:none; padding-top:0;}
+.res-item b{display:block; font-family:'Bricolage Grotesque',sans-serif; font-size:22px; font-weight:700; letter-spacing:-.4px; margin-bottom:4px;}
+.res-item span{font-size:14.5px; color:#A6A6AB; line-height:1.6;}
+.res-q{padding-top:56px;}
+.res-qt{max-width:920px; font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(26px,4.2vw,52px); font-weight:700; letter-spacing:-1.5px; line-height:1.15; color:#fff;}
+.res-qt::before{content:'\201C'; color:#6EA8FF;}
+.res-qt::after{content:'\201D'; color:#6EA8FF;}
+.res .mk{background:linear-gradient(rgba(95,208,194,.34),rgba(95,208,194,.34)) no-repeat 0 92% / 0% .4em;}
+.res-qa{margin-top:20px; font-size:13px; color:#8E8E93;}
+@media (prefers-reduced-motion:reduce){.res .mk{background-size:100% .4em;}
+ }
+.cs-end{max-width:1160px; margin:0 auto; padding:0 40px 96px;}
+.cs-main > #results{margin-bottom:0;}
+.cs-main .res{margin-top:24px; padding:52px 48px 56px; border-radius:var(--r-xl);}
+.cs-main .res-in{max-width:none; padding:0;}
+.cs-main .res-grid{gap:40px; padding-bottom:44px;}
+.cs-main .res-num{font-size:clamp(72px,10vw,124px); letter-spacing:-5px;}
+.cs-main .res-q{padding-top:44px;}
+.cs-main .res-qt{font-size:clamp(24px,3.4vw,40px); letter-spacing:-1.2px;}
+.cs-end .next-project{border-top:none; padding-top:0; margin-top:0;}
+@media(max-width:1000px){.cs-layout{display:block;}
+.rail{display:none;}
+ }
+@media(max-width:900px){.split{grid-template-columns:1fr; gap:24px;}
+.split.rev > :first-child{order:0;}
+
+    }
+@media(max-width:768px){.cs-layout,.res-in,.cs-end{padding-left:20px; padding-right:20px;}
+.brief-row{grid-template-columns:1fr; gap:6px;}
+.cs-main .res{padding:36px 24px 40px;}
+.cs-main .res-num{letter-spacing:-3px;}
+.res-grid{grid-template-columns:1fr; gap:32px;}
+.res-num{letter-spacing:-3px;}
+.dec-n{font-size:34px;}
+.dec{padding-top:40px;}
+
+    }
+@media(max-width:480px){.cs-layout,.res-in,.cs-end{padding-left:16px; padding-right:16px;}
+
+    }
+.progress{position:fixed; top:60px; left:0; right:0; height:3px; z-index:201; pointer-events:none;}
+.progress i{display:block; height:100%; background:var(--accent); transform-origin:0 50%; transform:scaleX(0);}
+nav{transition:box-shadow .25s ease;}
+nav.scrolled{box-shadow:0 8px 28px rgba(17,17,17,.06);}
+.mk{background:linear-gradient(var(--accent-light),var(--accent-light)) no-repeat 0 90% / 0% .42em; -webkit-box-decoration-break:clone; box-decoration-break:clone;}
+@media (prefers-reduced-motion:no-preference){@keyframes riseIn{ from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+@keyframes rowIn{ from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+@keyframes slideIn{ from { opacity:0; transform:translateX(-18px); } to { opacity:1; transform:none; } }
+@keyframes popIn{ from { opacity:0; transform:scale(.9) translateY(10px); } to { opacity:1; transform:none; } }
+@keyframes fadeIn{ from { opacity:0; } to { opacity:1; } }
+@keyframes wsIn{ from { opacity:0; transform:translateY(30px) scale(.97); } to { opacity:1; transform:none; } }
+@keyframes expandIn{ from { opacity:0; transform:translateY(-10px); clip-path:inset(0 0 100% 0); } to { opacity:1; transform:none; clip-path:inset(0); } }
+@keyframes drawX{ from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@keyframes nudge{ 0%,100% { translate:0 0; } 50% { translate:5px 0; } }
+@keyframes dotPing{ 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.6); opacity:.5; } }
+@keyframes ringAcc{ 0% { box-shadow:0 0 0 0 rgba(0,106,255,.45); } 70%,100% { box-shadow:0 0 0 .8em rgba(0,106,255,0); } }
+@keyframes ringDark{ 0% { box-shadow:0 0 0 0 rgba(17,17,17,.35); } 70%,100% { box-shadow:0 0 0 .8em rgba(17,17,17,0); } }
+@keyframes marker{ to { background-size:100% .42em; } }
+[data-fade].in .eyebrow{animation:fadeIn .6s ease backwards;}
+[data-fade].in .cs-h2{animation:riseIn .85s cubic-bezier(.2,.7,.2,1) .06s backwards;}
+[data-fade].in .callout{animation:slideIn .8s cubic-bezier(.2,.7,.2,1) .3s backwards;}
+[data-fade].in :is(.journey,.pain-grid,.hs,.research-stat,.brief) > *{animation:riseIn .65s cubic-bezier(.2,.7,.2,1) backwards;
+        animation-delay:calc(var(--k,0) * 100ms + .12s);}
+[data-fade].in .hs-item:not(:last-child)::after{animation:popIn .5s cubic-bezier(.2,.9,.3,1.3) backwards; animation-delay:calc(var(--k,0) * 100ms + .5s);}
+[data-fade].in .j-chip.fail i{animation:dotPing 1.8s ease-in-out 1.4s infinite;}
+[data-fade].in .quote-text .mk{animation:marker 1s cubic-bezier(.3,.7,.2,1) .7s forwards;}
+.rstat{transition:transform .25s ease, box-shadow .25s ease;}
+.rstat:hover{transform:translateY(-3px); box-shadow:0 12px 30px rgba(17,17,17,.07);}
+.pain-num{transition:transform .3s cubic-bezier(.2,.7,.2,1);}
+.pain-card:hover .pain-num{transform:translateX(6px);}
+.hs-title{transition:transform .3s cubic-bezier(.2,.7,.2,1);}
+.hs-item:hover .hs-title{transform:translateX(5px);}
+.j-chip{transition:transform .2s ease, box-shadow .2s ease;}
+.j-chip:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(17,17,17,.07);}
+.next-link svg{transition:transform .25s ease;}
+.next-link:hover svg{transform:translateX(5px);}
+
+    }
+@media (prefers-reduced-motion:no-preference){@keyframes shimmer{ from { background-position:200% 0; } to { background-position:-200% 0; } }
+@keyframes barGrow{ from { transform:scaleY(0); } to { transform:scaleY(1); } }
+@keyframes typeIn{ from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+@keyframes blink{ 0%,100% { opacity:1; } 50% { opacity:0; } }
+[data-fade].in .res-qt .mk{animation:marker 1s cubic-bezier(.3,.7,.2,1) .7s forwards;}
+[data-fade].in .res-num{animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .15s backwards;}
+
+    }
+.cb{display:grid; grid-template-columns:1.15fr 1fr; gap:56px; align-items:center; background:#F0F0ED; border:1px solid rgba(17,17,17,.05); border-radius:24px; padding:46px 44px;}
+.cb-eye{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--text-2); margin-bottom:16px;}
+.cb h2{font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(26px,3vw,34px); font-weight:800; letter-spacing:-1px; line-height:1.12; color:var(--text); margin:0 0 22px; max-width:460px;}
+.cb-mail{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+.cb-mail a{font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(14px,1.4vw,16px); font-weight:700; letter-spacing:-.2px; color:var(--text); text-decoration:none; border-bottom:1px solid rgba(17,17,17,.4); padding-bottom:2px; overflow-wrap:anywhere; transition:border-color .18s;}
+.cb-mail a:hover{border-bottom-color:var(--text);}
+.cb-copy{display:inline-flex; align-items:center; gap:6px; font:600 12px 'Inter',sans-serif; color:var(--text); background:#F8F8F6; border:1px solid #D9D9D4; border-radius:8px; padding:7px 11px; cursor:pointer; transition:background .18s,border-color .18s,color .18s;}
+.cb-copy:hover{background:#fff; border-color:#BDBDB6;}
+.cb-copy.ok{background:#fff; color:#1F7A44; border-color:#A9D3B9;}
+.cb-copy:focus-visible,.cb-mail a:focus-visible,.cb-row:focus-visible{outline:2px solid var(--text); outline-offset:3px;}
+.cb-links{display:flex; flex-direction:column;}
+.cb-row{display:flex; align-items:center; justify-content:space-between; gap:20px; padding:17px 6px; text-decoration:none; color:inherit; border-top:1px solid #DCDCD6;}
+.cb-row:first-child{border-top:none;}
+.cb-row b{display:block; font-size:15px; font-weight:600; color:var(--text);}
+.cb-s{display:block; font-size:12.5px; color:var(--text-2); margin-top:2px; line-height:1.45;}
+.cb-ar{flex-shrink:0; color:var(--text-2); transition:transform .22s ease,color .18s;}
+.cb-row:hover .cb-ar{color:var(--text); transform:translateX(3px);}
+.cb-row:hover .cb-ar.ext{transform:translate(2px,-2px);}
+@media (max-width:860px){.cb{grid-template-columns:1fr; gap:26px; padding:34px 26px;}
+.cb h2{max-width:none;}
+
+    }
+@media (max-width:480px){.cb{padding:28px 20px; border-radius:20px;}
+
+    }
+
+
+
+    .kp { container-type:inline-size; width:100%; max-width:240px; --u:.2656cqw; }
+    .kp-d { position:relative; box-sizing:border-box; aspect-ratio:100/217.55; display:flex; flex-direction:column; background:#F6F7FA; color:#14213D; border:2.2cqw solid #14161B; border-radius:calc(calc(30*var(--u)) + 2.2cqw); overflow:hidden; font-family:'Inter',system-ui,sans-serif; box-shadow:0 24px 44px -16px rgba(17,17,17,.38); }
+    .kp.sm .kp-d { aspect-ratio:100/174; }
+    .kp-d *, .kp-d *::before, .kp-d *::after { box-sizing:border-box; margin:0; padding:0; }
+    .kp-cam { position:absolute; z-index:3; top:calc(10*var(--u)); left:50%; transform:translateX(-50%); width:calc(13*var(--u)); height:calc(13*var(--u)); border-radius:50%; background:#000; }
+    .kp-st { flex:none; height:calc(36*var(--u)); display:flex; align-items:center; justify-content:space-between; padding:calc(6*var(--u)) calc(22*var(--u)) 0; font-size:calc(13*var(--u)); font-weight:500; }
+    .kp-st svg { width:calc(50*var(--u)); height:auto; fill:currentColor; display:block; }
+    .kp-bar { flex:none; height:calc(54*var(--u)); display:flex; align-items:center; gap:calc(16*var(--u)); padding:0 calc(16*var(--u)); font-size:calc(19*var(--u)); font-weight:600; letter-spacing:-.01em; }
+    .kp-bar svg { width:calc(24*var(--u)); height:calc(24*var(--u)); stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+    .kp-body { flex:1; min-height:0; display:flex; flex-direction:column; gap:calc(12*var(--u)); padding:calc(6*var(--u)) calc(16*var(--u)) 0; }
+    .kp-h { font-size:calc(22*var(--u)); font-weight:700; letter-spacing:-.02em; line-height:calc(28*var(--u)); }
+    .kp-p { font-size:calc(14*var(--u)); line-height:calc(20*var(--u)); color:#5F6B85; }
+    .kp-card { background:#fff; border:1px solid #E3E6EE; border-radius:calc(16*var(--u)); padding:calc(2*var(--u)) calc(14*var(--u)); }
+    .kp-li { display:flex; align-items:center; gap:calc(12*var(--u)); padding:calc(12*var(--u)) 0; border-top:1px solid #EDEFF4; font-size:calc(14.5*var(--u)); font-weight:500; line-height:calc(19*var(--u)); }
+    .kp-li:first-child { border-top:none; }
+    .kp-li small { display:block; margin-top:calc(1*var(--u)); font-size:calc(12*var(--u)); font-weight:400; color:#5F6B85; line-height:calc(16*var(--u)); }
+    .kp-ic { flex:none; width:calc(32*var(--u)); height:calc(32*var(--u)); border-radius:50%; background:#E9EDF7; color:#243B6B; display:grid; place-items:center; }
+    .kp-ic svg { width:calc(18*var(--u)); height:calc(18*var(--u)); stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .kp-ic.ok { background:#E4F3EA; color:#1F7A44; }
+    .kp-ic.warn { background:#FBF0D9; color:#9A6A07; }
+    .kp-tag { margin-left:auto; flex:none; font-size:calc(12*var(--u)); font-weight:600; padding:calc(3*var(--u)) calc(9*var(--u)); border-radius:99px; background:#EDEFF4; color:#5F6B85; }
+    .kp-tag.ok { background:#E4F3EA; color:#1F7A44; }
+    .kp-tag.add { background:#243B6B; color:#fff; }
+    .kp-tag.hold { background:#FBF0D9; color:#9A6A07; }
+    .kp-ill { align-self:center; margin:calc(8*var(--u)) 0 calc(2*var(--u)); width:calc(76*var(--u)); height:calc(76*var(--u)); border-radius:50%; background:#E9EDF7; color:#243B6B; display:grid; place-items:center; }
+    .kp-ill svg { width:calc(36*var(--u)); height:calc(36*var(--u)); stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .kp-ill.warn { background:#FBF0D9; color:#9A6A07; }
+    .kp-c { text-align:center; }
+    .kp-note { display:flex; align-items:center; gap:calc(8*var(--u)); padding:calc(10*var(--u)) calc(12*var(--u)); border-radius:calc(12*var(--u)); background:#E9EDF7; color:#243B6B; font-size:calc(12.5*var(--u)); font-weight:500; line-height:calc(17*var(--u)); }
+    .kp-note svg { width:calc(16*var(--u)); height:calc(16*var(--u)); flex:none; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .kp-act { flex:none; margin-top:auto; display:flex; flex-direction:column; gap:calc(6*var(--u)); padding:calc(10*var(--u)) calc(16*var(--u)) calc(26*var(--u)); }
+    .kp-btn { height:calc(46*var(--u)); border-radius:calc(14*var(--u)); background:#243B6B; color:#fff; font-size:calc(15*var(--u)); font-weight:600; display:grid; place-items:center; }
+    .kp-btn.off { opacity:.4; }
+    .kp-btn.ghost { background:transparent; color:#243B6B; height:calc(40*var(--u)); }
+    .kp-gest { position:absolute; z-index:3; bottom:calc(8*var(--u)); left:50%; transform:translateX(-50%); width:calc(108*var(--u)); height:calc(4*var(--u)); border-radius:99px; background:#14213D; opacity:.85; }
+    .kp.sm .kp-st { height:calc(30*var(--u)); padding-top:calc(4*var(--u)); }
+    .kp.sm .kp-bar { height:calc(48*var(--u)); }
+    .kp.sm .kp-body { gap:calc(8*var(--u)); }
+    .kp.sm .kp-li { padding:calc(9*var(--u)) 0; }
+    .kp.sm .kp-h { font-size:calc(20*var(--u)); line-height:calc(25*var(--u)); }
+
+.res-num b, .res-qt::before, .res-qt::after { color:#A9BBE8; }
+.res .mk { background:linear-gradient(rgba(169,187,232,.38),rgba(169,187,232,.38)) no-repeat 0 92% / 0% .4em; }
+.cover-stage { position:relative; display:flex; justify-content:center; align-items:flex-start; gap:clamp(14px,2.4vw,28px); height:440px; padding:52px 24px 0; overflow:hidden; border-radius:var(--r-xl); background:linear-gradient(180deg,#F5E3A3 0%,#FBF4D9 100%); }
+.cover-stage .kp { flex:0 1 232px; }
+.kp-stage { display:flex; justify-content:center; flex-wrap:wrap; gap:36px 32px; margin-top:24px; padding:44px 24px 30px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); }
+.kp-fig { margin:0; flex:0 1 236px; display:flex; flex-direction:column; align-items:center; gap:18px; min-width:0; }
+.kp-fig .kp { max-width:236px; }
+.kp-fig figcaption { margin:0; text-align:center; font-size:12.5px; font-weight:600; color:var(--text-2); line-height:1.45; }
+.kp-fig figcaption span { display:block; font-weight:400; color:var(--text-3); }
+.kp-stage.one { padding-bottom:30px; }
+.kp-stage.mixed { align-items:center; }
+.tb { container-type:inline-size; width:100%; max-width:340px; --u:.1506cqw; }
+.tb-d { position:relative; box-sizing:border-box; aspect-ratio:100/142.2; display:flex; flex-direction:column; background:#F6F7FA; color:#14213D; border:1.8cqw solid #14161B; border-radius:calc(calc(26*var(--u)) + 1.8cqw); overflow:hidden; font-family:'Inter',system-ui,sans-serif; box-shadow:0 24px 44px -16px rgba(17,17,17,.38); }
+.tb-d *, .tb-d *::before, .tb-d *::after { box-sizing:border-box; margin:0; padding:0; }
+.tb-st { flex:none; height:calc(34*var(--u)); display:flex; align-items:center; justify-content:space-between; padding:calc(6*var(--u)) calc(30*var(--u)) 0; font-size:calc(14*var(--u)); font-weight:500; }
+.tb-st svg { width:calc(62*var(--u)); height:auto; fill:currentColor; display:block; }
+.tb-bar { flex:none; height:calc(64*var(--u)); display:flex; align-items:center; gap:calc(18*var(--u)); padding:0 calc(32*var(--u)); font-size:calc(22*var(--u)); font-weight:600; letter-spacing:-.01em; }
+.tb-bar svg { width:calc(28*var(--u)); height:calc(28*var(--u)); stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.tb-body { flex:1; min-height:0; display:flex; flex-direction:column; gap:calc(22*var(--u)); padding:calc(12*var(--u)) calc(36*var(--u)) 0; }
+.tb-h { font-size:calc(34*var(--u)); font-weight:700; letter-spacing:-.025em; line-height:calc(40*var(--u)); }
+.tb-p { margin-top:calc(6*var(--u)); font-size:calc(17*var(--u)); line-height:calc(24*var(--u)); color:#5F6B85; }
+.tb-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:calc(14*var(--u)); }
+.tb-tile { background:#fff; border:1px solid #E3E6EE; border-radius:calc(18*var(--u)); padding:calc(18*var(--u)); display:flex; flex-direction:column; gap:calc(4*var(--u)); }
+.tb-tile b { margin-top:calc(12*var(--u)); font-size:calc(17*var(--u)); font-weight:600; line-height:calc(22*var(--u)); }
+.tb-tile small { font-size:calc(14*var(--u)); color:#5F6B85; line-height:calc(19*var(--u)); }
+.tb-ic { width:calc(44*var(--u)); height:calc(44*var(--u)); border-radius:50%; background:#E9EDF7; color:#243B6B; display:grid; place-items:center; flex:none; }
+.tb-ic svg { width:calc(22*var(--u)); height:calc(22*var(--u)); stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.tb-row { display:flex; align-items:center; gap:calc(16*var(--u)); background:#fff; border:1px solid #E3E6EE; border-radius:calc(18*var(--u)); padding:calc(16*var(--u)) calc(18*var(--u)); font-size:calc(17*var(--u)); font-weight:600; line-height:calc(22*var(--u)); }
+.tb-row small { display:block; font-size:calc(14*var(--u)); font-weight:400; color:#5F6B85; line-height:calc(19*var(--u)); }
+.tb-act { flex:none; display:flex; justify-content:flex-end; padding:calc(12*var(--u)) calc(36*var(--u)) calc(34*var(--u)); }
+.tb-btn { min-width:calc(170*var(--u)); height:calc(50*var(--u)); padding:0 calc(28*var(--u)); border-radius:calc(14*var(--u)); background:#243B6B; color:#fff; font-size:calc(17*var(--u)); font-weight:600; display:grid; place-items:center; }
+.tb-home { position:absolute; z-index:3; bottom:calc(10*var(--u)); left:50%; transform:translateX(-50%); width:calc(150*var(--u)); height:calc(5*var(--u)); border-radius:99px; background:#14213D; opacity:.85; }
+.kp-fig .tb { max-width:340px; }
+
+.ba2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
+.ba2 .c { background:var(--white); border:1px solid var(--border); border-radius:var(--r-lg); padding:20px; }
+.ba2 .c.good { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
+.ba2 .l { font-size:10.5px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-3); margin-bottom:8px; }
+.ba2 .c.good .l { color:var(--accent); }
+.ba2 b { display:block; font-family:'Bricolage Grotesque',sans-serif; font-size:18px; font-weight:700; letter-spacing:-.3px; line-height:1.25; margin-bottom:4px; }
+.ba2 span.t { font-size:13.5px; color:var(--text-2); line-height:1.6; }
+.spec { margin-top:24px; background:var(--white); border:1px solid var(--border); border-radius:var(--r-xl); overflow:hidden; }
+.spec-h { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 16px; padding:20px 24px; border-bottom:1px solid var(--border); background:var(--bg); }
+.spec-h b { font-family:'Bricolage Grotesque',sans-serif; font-size:19px; font-weight:800; letter-spacing:-.4px; }
+.spec-h span { font-size:12.5px; color:var(--text-3); }
+.spec-r { display:grid; grid-template-columns:.9fr 1.5fr 1.6fr; gap:20px; padding:15px 24px; border-top:1px solid var(--border); font-size:13.5px; color:var(--text-2); line-height:1.5; }
+.spec-r:first-of-type { border-top:none; }
+.spec-th { font-size:10.5px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-3); }
+.spec-r > :first-child { font-weight:600; color:var(--text); }
+.spec-r em { font-style:normal; color:var(--text-3); }
+.split .ba2 b { font-size:16px; }
+@media(max-width:768px) { .ba2 { grid-template-columns:1fr; } .spec-r { grid-template-columns:1fr; gap:4px; padding:14px 20px; } .spec-th { display:none; } .cover-stage { height:360px; padding-top:40px; } .cover-stage .kp:nth-child(n+3) { display:none; } .cover-stage .kp { flex-basis:200px; } }
+@media (prefers-reduced-motion:no-preference) { [data-fade].in :is(.cover-stage,.kp-stage,.ba2) > * { animation:riseIn .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay:calc(var(--k,0) * 110ms + .1s); } }
+
+</style>
+
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All work
+    </a>
+    <a href="index.html" class="nav-logo">Anisha<em>.</em></a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Work</a>
+  <a href="about.html">About</a>
+  <a href="Anisha_Resume.pdf" target="_blank" class="mob-cta">Resume</a>
+</div>
+<script>
+  const btn=document.getElementById('hamburger'),menu=document.getElementById('mobile-menu');
+  btn.addEventListener('click',()=>{ btn.classList.toggle('open'); menu.classList.toggle('open'); });
+</script>
+
+<!-- ═══ HERO ═══════════════════════════════════════ -->
+<div class="cs-hero">
+  <div class="cs-tag">Mobile Banking · Digital Onboarding · Video KYC</div>
+  <h1 data-fade>Opening a bank account from a phone, on a video call</h1>
+  <p class="cs-hero-sub" data-fade data-d="1">
+    Screens and flows for a private bank’s digital account opening in India, from the app store download to the first login, built for a time when nobody could walk into a branch.
+  </p>
+  <div class="cs-meta" data-fade data-d="2">
+    <div class="cs-meta-item"><div class="cs-meta-label">My Role</div><div class="cs-meta-value">UX Design Intern, Virtusa</div></div>
+    <div class="cs-meta-item"><div class="cs-meta-label">Timeline</div><div class="cs-meta-value">Mar 2021 – Aug 2022</div></div>
+    <div class="cs-meta-item"><div class="cs-meta-label">Team</div><div class="cs-meta-value">2 senior UX designers, visual designer, business analyst, ~6 developers</div></div>
+    <div class="cs-meta-item"><div class="cs-meta-label">Tools</div><div class="cs-meta-value">Miro, Adobe XD, Figma, Sketch</div></div>
+  </div>
+</div>
+
+<!-- ═══ COVER (recreated UI, generic branding) ═════ -->
+<div class="cs-cover">
+  <figure class="illus" style="margin-top:0;" data-fade>
+    <div class="cover-stage"><div class="kp" role="img" aria-label="Mobile screen titled Keep these ready, listing the documents needed to open an account: photo ID, proof of address and tax ID, plus a short video call with a bank agent"><div class="kp-d"><i class="kp-cam" aria-hidden="true"></i><div class="kp-st" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/><path d="M24 4.2a8 8 0 0 1 12 0M26.4 6.8a4.6 4.6 0 0 1 7.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="10" r="1.3"/><rect x="40" y="1" width="12" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="41.4" y="2.4" width="9" height="7.2" rx="1.5"/></svg></div><div class="kp-bar" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Open an account</span></div><div class="kp-body" aria-hidden="true"><div><h4 class="kp-h">Keep these ready</h4><p class="kp-p" style="margin-top:calc(4*var(--u))">You’ll need these to open your account.</p></div><div class="kp-card"><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.5 1.7-2.2 2.5-2.2s1.9.7 2.5 2.2M14 10h4M14 13h3"/></svg></span><span>Photo ID<small>A government-issued ID</small></span></div><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></span><span>Proof of address<small>A recent bill or statement</small></span></div><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span>Tax ID<small>Your tax identification number</small></span></div></div><div class="kp-card"><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3"/></svg></span><span>A short video call<small>With a bank agent, in a quiet place</small></span></div></div></div><div class="kp-act" aria-hidden="true"><span class="kp-btn">Start</span></div><i class="kp-gest" aria-hidden="true"></i></div></div><div class="kp" role="img" aria-label="Mobile screen for uploading documents, with the photo ID uploaded, proof of address waiting for a photo and the tax ID next"><div class="kp-d"><i class="kp-cam" aria-hidden="true"></i><div class="kp-st" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/><path d="M24 4.2a8 8 0 0 1 12 0M26.4 6.8a4.6 4.6 0 0 1 7.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="10" r="1.3"/><rect x="40" y="1" width="12" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="41.4" y="2.4" width="9" height="7.2" rx="1.5"/></svg></div><div class="kp-bar" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Upload documents</span></div><div class="kp-body" aria-hidden="true"><p class="kp-p">Take a clear photo of each document.</p><div class="kp-card"><div class="kp-li"><span class="kp-ic ok"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.5 1.7-2.2 2.5-2.2s1.9.7 2.5 2.2M14 10h4M14 13h3"/></svg></span><span>Photo ID</span><span class="kp-tag ok">Uploaded</span></div><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></span><span>Proof of address</span><span class="kp-tag add">Add photo</span></div><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span>Tax ID</span><span class="kp-tag">Next</span></div></div></div><div class="kp-act" aria-hidden="true"><span class="kp-btn off">Continue</span></div><i class="kp-gest" aria-hidden="true"></i></div></div><div class="kp" role="img" aria-label="Mobile screen titled Prepare for your video call, with tips to find a quiet well-lit place, keep the original ID handy and check the internet connection"><div class="kp-d"><i class="kp-cam" aria-hidden="true"></i><div class="kp-st" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/><path d="M24 4.2a8 8 0 0 1 12 0M26.4 6.8a4.6 4.6 0 0 1 7.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="10" r="1.3"/><rect x="40" y="1" width="12" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="41.4" y="2.4" width="9" height="7.2" rx="1.5"/></svg></div><div class="kp-bar" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Video call</span></div><div class="kp-body" aria-hidden="true"><span class="kp-ill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3"/></svg></span><div class="kp-c"><h4 class="kp-h">Prepare for your video call</h4><p class="kp-p" style="margin-top:calc(4*var(--u))">A bank agent will check your documents on a short call.</p></div><div class="kp-card"><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg></span><span>Find a quiet, well-lit place</span></div><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.5 1.7-2.2 2.5-2.2s1.9.7 2.5 2.2M14 10h4M14 13h3"/></svg></span><span>Keep your original ID handy</span></div><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18v-3M10 18v-6M15 18V9M20 18V6"/></svg></span><span>Check your internet connection</span></div></div></div><div class="kp-act" aria-hidden="true"><span class="kp-btn">Start video call</span></div><i class="kp-gest" aria-hidden="true"></i></div></div><div class="kp" role="img" aria-label="Mobile screen saying the connection was lost, showing details and documents done and the video call paused, with a Resume video call button"><div class="kp-d"><i class="kp-cam" aria-hidden="true"></i><div class="kp-st" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/><path d="M24 4.2a8 8 0 0 1 12 0M26.4 6.8a4.6 4.6 0 0 1 7.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="10" r="1.3"/><rect x="40" y="1" width="12" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="41.4" y="2.4" width="9" height="7.2" rx="1.5"/></svg></div><div class="kp-bar" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Video call</span></div><div class="kp-body" aria-hidden="true"><span class="kp-ill warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.6a10 10 0 0 1 3.2-2M19 12.6a10 10 0 0 0-6.5-3M2 8.8a15 15 0 0 1 4-2.4M22 8.8a15 15 0 0 0-8-3.6"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg></span><div class="kp-c"><h4 class="kp-h">Connection lost</h4><p class="kp-p" style="margin-top:calc(4*var(--u))">Pick up where you left off.</p></div><div class="kp-card"><div class="kp-li"><span class="kp-ic ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Your details</span><span class="kp-tag ok">Done</span></div><div class="kp-li"><span class="kp-ic ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Documents</span><span class="kp-tag ok">Done</span></div><div class="kp-li"><span class="kp-ic warn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3"/></svg></span><span>Video call</span><span class="kp-tag hold">Paused</span></div></div></div><div class="kp-act" aria-hidden="true"><span class="kp-btn">Resume video call</span></div><i class="kp-gest" aria-hidden="true"></i></div></div></div>
+    <figcaption>Recreated for this portfolio. The bank’s actual screens are under NDA, so the bank is not named and all details are sample data.</figcaption>
+  </figure>
+</div>
+
+<div class="cs-layout">
+
+  <aside class="rail" aria-label="On this page">
+    <div class="rail-t">On this page</div>
+    <a href="#overview" class="on">Overview</a>
+    <a href="#flow">The flow</a>
+    <a href="#decisions">What I designed</a>
+    <a href="#d1" class="sub">01 · Upload and prepare</a>
+    <a href="#d2" class="sub">02 · When it breaks</a>
+    <a href="#d3" class="sub">03 · The checklist</a>
+    <a href="#d4" class="sub">04 · Small screens</a>
+    <a href="#d5" class="sub">05 · Handoff</a>
+    <a href="#results">Outcome</a>
+  </aside>
+
+  <main class="cs-main">
+
+    <!-- OVERVIEW -->
+    <section class="cs-section" id="overview" data-fade>
+      <span class="eyebrow">Overview</span>
+      <h2 class="cs-h2">An account, without a branch visit</h2>
+      <div class="brief">
+        <div class="brief-row"><div class="brief-l">Context</div><div class="brief-r">A private bank in India (name under NDA) was building digital account opening into its retail mobile banking app. I joined Virtusa as a UX intern in early 2021, right in the middle of COVID. I was <strong>fully remote</strong> for most of it, and that shaped the project I spent the most time on.</div></div>
+        <div class="brief-row"><div class="brief-l">Problem</div><div class="brief-r">Before COVID, people opened a savings account by <strong>walking into a branch</strong>. That stopped. The regulator had allowed video-based KYC, so the bank wanted customers to open an account entirely from their phone.</div></div>
+        <div class="brief-row"><div class="brief-l">Idea</div><div class="brief-r">Enter details, upload documents, do a <strong>short video call with a bank agent</strong>, and get the account activated.</div></div>
+        <div class="brief-row"><div class="brief-l">My role</div><div class="brief-r">I took the flows the senior designers defined and turned them into <strong>screens and prototypes</strong>. I reported to one senior designer directly, and my work was mostly supporting hers.</div></div>
+        <div class="brief-row"><div class="brief-l">Team</div><div class="brief-r">Two senior UX designers, one visual designer, a business analyst and me, working with a development team of about six and the bank’s digital product team.</div></div>
+      </div>
+      <div class="callout">
+        <p><strong>The brief:</strong> let a customer open a savings account entirely from their phone, from the first tap to an activated account, with no trip to a branch.</p>
+      </div>
+    </section>
+
+    <!-- THE FLOW -->
+    <section class="cs-section" id="flow" data-fade>
+      <span class="eyebrow">The Flow</span>
+      <h2 class="cs-h2">From app store to first login</h2>
+      <p class="cs-p">I started by drawing the full onboarding journey in <strong>Miro</strong>, from the app store download to the first login, and marking every step where a user could drop off. That journey map became something the whole team kept coming back to.</p>
+      <div class="journey"><span class="j-chip"><i>1</i>App store download</span><span class="j-arr">→</span><span class="j-chip"><i>2</i>Enter details</span><span class="j-arr">→</span><span class="j-chip"><i>3</i>Upload documents</span><span class="j-arr">→</span><span class="j-chip"><i>4</i>Prepare for video call</span><span class="j-arr">→</span><span class="j-chip"><i>5</i>Video call with agent</span><span class="j-arr">→</span><span class="j-chip"><i>6</i>Account activated</span><span class="j-arr">→</span><span class="j-chip ok"><i>7</i>First login</span></div>
+    </section>
+
+    <!-- DECISIONS -->
+    <section class="cs-section dec-intro" id="decisions" data-fade>
+      <span class="eyebrow">What I Designed</span>
+      <h2 class="cs-h2">Five pieces of the flow</h2>
+      <p class="cs-p">The senior designers defined the flows. I built them out in <strong>Adobe XD</strong>, the client’s preferred tool at the time, and later moved some work into <strong>Figma</strong> as the team switched over.</p>
+    </section>
+
+    <section class="dec" id="d1" data-fade>
+      <div class="dec-head"><span class="dec-n">01</span><h3 class="dec-t">Upload documents, then prepare for the call</h3></div>
+      <p class="cs-p">I designed the <strong>document upload screens</strong> and the <strong>“prepare for your video call”</strong> step, so a customer knew what was coming before an agent appeared on screen.</p>
+      <div class="kp-stage">
+        <figure class="kp-fig"><div class="kp" role="img" aria-label="Mobile screen for uploading documents, with the photo ID uploaded, proof of address waiting for a photo and the tax ID next"><div class="kp-d"><i class="kp-cam" aria-hidden="true"></i><div class="kp-st" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/><path d="M24 4.2a8 8 0 0 1 12 0M26.4 6.8a4.6 4.6 0 0 1 7.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="10" r="1.3"/><rect x="40" y="1" width="12" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="41.4" y="2.4" width="9" height="7.2" rx="1.5"/></svg></div><div class="kp-bar" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Upload documents</span></div><div class="kp-body" aria-hidden="true"><p class="kp-p">Take a clear photo of each document.</p><div class="kp-card"><div class="kp-li"><span class="kp-ic ok"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.5 1.7-2.2 2.5-2.2s1.9.7 2.5 2.2M14 10h4M14 13h3"/></svg></span><span>Photo ID</span><span class="kp-tag ok">Uploaded</span></div><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></span><span>Proof of address</span><span class="kp-tag add">Add photo</span></div><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span>Tax ID</span><span class="kp-tag">Next</span></div></div></div><div class="kp-act" aria-hidden="true"><span class="kp-btn off">Continue</span></div><i class="kp-gest" aria-hidden="true"></i></div></div><figcaption>Document upload</figcaption></figure>
+        <figure class="kp-fig"><div class="kp" role="img" aria-label="Mobile screen titled Prepare for your video call, with tips to find a quiet well-lit place, keep the original ID handy and check the internet connection"><div class="kp-d"><i class="kp-cam" aria-hidden="true"></i><div class="kp-st" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/><path d="M24 4.2a8 8 0 0 1 12 0M26.4 6.8a4.6 4.6 0 0 1 7.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="10" r="1.3"/><rect x="40" y="1" width="12" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="41.4" y="2.4" width="9" height="7.2" rx="1.5"/></svg></div><div class="kp-bar" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Video call</span></div><div class="kp-body" aria-hidden="true"><span class="kp-ill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3"/></svg></span><div class="kp-c"><h4 class="kp-h">Prepare for your video call</h4><p class="kp-p" style="margin-top:calc(4*var(--u))">A bank agent will check your documents on a short call.</p></div><div class="kp-card"><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg></span><span>Find a quiet, well-lit place</span></div><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.5 1.7-2.2 2.5-2.2s1.9.7 2.5 2.2M14 10h4M14 13h3"/></svg></span><span>Keep your original ID handy</span></div><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18v-3M10 18v-6M15 18V9M20 18V6"/></svg></span><span>Check your internet connection</span></div></div></div><div class="kp-act" aria-hidden="true"><span class="kp-btn">Start video call</span></div><i class="kp-gest" aria-hidden="true"></i></div></div><figcaption>Prepare for your video call</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="dec" id="d2" data-fade>
+      <div class="dec-head"><span class="dec-n">02</span><h3 class="dec-t">Plan for when the call doesn’t go well</h3></div>
+      <p class="cs-p">I also designed the <strong>waiting and error states</strong>, like what a user sees if the agent isn’t available or the network drops mid-call.</p>
+      <div class="kp-stage">
+        <figure class="kp-fig"><div class="kp" role="img" aria-label="Mobile screen saying all agents are busy, that details and documents are saved, with Keep waiting and Try again later buttons"><div class="kp-d"><i class="kp-cam" aria-hidden="true"></i><div class="kp-st" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/><path d="M24 4.2a8 8 0 0 1 12 0M26.4 6.8a4.6 4.6 0 0 1 7.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="10" r="1.3"/><rect x="40" y="1" width="12" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="41.4" y="2.4" width="9" height="7.2" rx="1.5"/></svg></div><div class="kp-bar" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Video call</span></div><div class="kp-body" aria-hidden="true"><span class="kp-ill warn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="kp-c"><h4 class="kp-h">All our agents are busy</h4><p class="kp-p" style="margin-top:calc(4*var(--u))">Hang on. We’ll connect you as soon as one is free.</p></div><div class="kp-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your details and documents are saved.</div></div><div class="kp-act" aria-hidden="true"><span class="kp-btn">Keep waiting</span><span class="kp-btn ghost">Try again later</span></div><i class="kp-gest" aria-hidden="true"></i></div></div><figcaption>Agent isn’t available<span>The waiting state</span></figcaption></figure>
+        <figure class="kp-fig"><div class="kp" role="img" aria-label="Mobile screen saying the connection was lost, showing details and documents done and the video call paused, with a Resume video call button"><div class="kp-d"><i class="kp-cam" aria-hidden="true"></i><div class="kp-st" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/><path d="M24 4.2a8 8 0 0 1 12 0M26.4 6.8a4.6 4.6 0 0 1 7.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="10" r="1.3"/><rect x="40" y="1" width="12" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="41.4" y="2.4" width="9" height="7.2" rx="1.5"/></svg></div><div class="kp-bar" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Video call</span></div><div class="kp-body" aria-hidden="true"><span class="kp-ill warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.6a10 10 0 0 1 3.2-2M19 12.6a10 10 0 0 0-6.5-3M2 8.8a15 15 0 0 1 4-2.4M22 8.8a15 15 0 0 0-8-3.6"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg></span><div class="kp-c"><h4 class="kp-h">Connection lost</h4><p class="kp-p" style="margin-top:calc(4*var(--u))">Pick up where you left off.</p></div><div class="kp-card"><div class="kp-li"><span class="kp-ic ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Your details</span><span class="kp-tag ok">Done</span></div><div class="kp-li"><span class="kp-ic ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Documents</span><span class="kp-tag ok">Done</span></div><div class="kp-li"><span class="kp-ic warn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3"/></svg></span><span>Video call</span><span class="kp-tag hold">Paused</span></div></div></div><div class="kp-act" aria-hidden="true"><span class="kp-btn">Resume video call</span></div><i class="kp-gest" aria-hidden="true"></i></div></div><figcaption>Network drops mid-call<span>Resume where you left off</span></figcaption></figure>
+      </div>
+      <div class="callout">
+        <p>That last one was a <strong>real case</strong>. In testing, a user lost connection during the video call and the app just went blank. So I designed a resume-from-where-you-left-off screen, which the seniors then took to the client.</p>
+      </div>
+    </section>
+
+    <section class="dec" id="d3" data-fade>
+      <div class="dec-head"><span class="dec-n">03</span><h3 class="dec-t">Say what to bring before the flow starts</h3></div>
+      <div class="split">
+        <div>
+          <p class="cs-p">For usability reviews, I helped set up the sessions, took notes, and organised what we heard on a Miro board so the seniors could decide on changes.</p>
+          <p class="cs-p">One pattern stood out: <strong>people didn’t know which documents they needed</strong> until they were already in the flow. So I proposed a simple checklist screen at the start.</p>
+          <div class="ba2">
+            <div class="c"><div class="l">Before</div><b>Documents came up as people went</b><span class="t">Customers found out what they needed only once they were already in the flow.</span></div>
+            <div class="c good"><div class="l">After</div><b>A checklist at the start</b><span class="t">One simple screen that says what to have ready. It got built.</span></div>
+          </div>
+        </div>
+        <div class="kp-stage one" style="margin-top:0"><figure class="kp-fig"><div class="kp" role="img" aria-label="Mobile screen titled Keep these ready, listing the documents needed to open an account: photo ID, proof of address and tax ID, plus a short video call with a bank agent"><div class="kp-d"><i class="kp-cam" aria-hidden="true"></i><div class="kp-st" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/><path d="M24 4.2a8 8 0 0 1 12 0M26.4 6.8a4.6 4.6 0 0 1 7.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="10" r="1.3"/><rect x="40" y="1" width="12" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="41.4" y="2.4" width="9" height="7.2" rx="1.5"/></svg></div><div class="kp-bar" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Open an account</span></div><div class="kp-body" aria-hidden="true"><div><h4 class="kp-h">Keep these ready</h4><p class="kp-p" style="margin-top:calc(4*var(--u))">You’ll need these to open your account.</p></div><div class="kp-card"><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.5 1.7-2.2 2.5-2.2s1.9.7 2.5 2.2M14 10h4M14 13h3"/></svg></span><span>Photo ID<small>A government-issued ID</small></span></div><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></span><span>Proof of address<small>A recent bill or statement</small></span></div><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span>Tax ID<small>Your tax identification number</small></span></div></div><div class="kp-card"><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3"/></svg></span><span>A short video call<small>With a bank agent, in a quiet place</small></span></div></div></div><div class="kp-act" aria-hidden="true"><span class="kp-btn">Start</span></div><i class="kp-gest" aria-hidden="true"></i></div></div><figcaption>The checklist screen</figcaption></figure></div>
+      </div>
+    </section>
+
+    <section class="dec" id="d4" data-fade>
+      <div class="dec-head"><span class="dec-n">04</span><h3 class="dec-t">Small phones first, then larger screens</h3></div>
+      <p class="cs-p">The same flow needed to work on <strong>small Android phones</strong>, which most of the bank’s customers used, and on larger screens. I made layout variations in Sketch and XD and checked them with the developers.</p>
+      <div class="kp-stage mixed">
+        <figure class="kp-fig"><div class="kp" role="img" aria-label="Mobile screen titled Keep these ready, listing the documents needed to open an account: photo ID, proof of address and tax ID, plus a short video call with a bank agent"><div class="kp-d"><i class="kp-cam" aria-hidden="true"></i><div class="kp-st" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/><path d="M24 4.2a8 8 0 0 1 12 0M26.4 6.8a4.6 4.6 0 0 1 7.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="10" r="1.3"/><rect x="40" y="1" width="12" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="41.4" y="2.4" width="9" height="7.2" rx="1.5"/></svg></div><div class="kp-bar" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Open an account</span></div><div class="kp-body" aria-hidden="true"><div><h4 class="kp-h">Keep these ready</h4><p class="kp-p" style="margin-top:calc(4*var(--u))">You’ll need these to open your account.</p></div><div class="kp-card"><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.5 1.7-2.2 2.5-2.2s1.9.7 2.5 2.2M14 10h4M14 13h3"/></svg></span><span>Photo ID<small>A government-issued ID</small></span></div><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></span><span>Proof of address<small>A recent bill or statement</small></span></div><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span>Tax ID<small>Your tax identification number</small></span></div></div><div class="kp-card"><div class="kp-li"><span class="kp-ic "><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3"/></svg></span><span>A short video call<small>With a bank agent, in a quiet place</small></span></div></div></div><div class="kp-act" aria-hidden="true"><span class="kp-btn">Start</span></div><i class="kp-gest" aria-hidden="true"></i></div></div><figcaption>Android screen</figcaption></figure>
+        <figure class="kp-fig" style="flex-basis:340px"><div class="tb" role="img" aria-label="iPad Air 11-inch screen of the same checklist, with the three documents laid out side by side and the Start button on the right"><div class="tb-d" aria-hidden="true"><div class="tb-st"><span>9:41</span><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/><path d="M24 4.2a8 8 0 0 1 12 0M26.4 6.8a4.6 4.6 0 0 1 7.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="10" r="1.3"/><rect x="40" y="1" width="12" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="41.4" y="2.4" width="9" height="7.2" rx="1.5"/></svg></div><div class="tb-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Open an account</span></div><div class="tb-body"><div><h4 class="tb-h">Keep these ready</h4><p class="tb-p">You’ll need these to open your account.</p></div><div class="tb-grid"><div class="tb-tile"><span class="tb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.5 1.7-2.2 2.5-2.2s1.9.7 2.5 2.2M14 10h4M14 13h3"/></svg></span><b>Photo ID</b><small>A government-issued ID</small></div><div class="tb-tile"><span class="tb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></span><b>Proof of address</b><small>A recent bill or statement</small></div><div class="tb-tile"><span class="tb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><b>Tax ID</b><small>Your tax identification number</small></div></div><div class="tb-row"><span class="tb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3"/></svg></span><span>A short video call<small>With a bank agent, in a quiet place</small></span></div></div><div class="tb-act"><span class="tb-btn">Start</span></div><i class="tb-home"></i></div></div><figcaption>Larger screen</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="dec" id="d5" data-fade>
+      <div class="dec-head"><span class="dec-n">05</span><h3 class="dec-t">Every state, written down next to the screen</h3></div>
+      <p class="cs-p">Developers kept coming back with questions like “what happens when this field is empty?” and “which error message goes here?”</p>
+      <p class="cs-p">So I started <strong>documenting every state</strong> next to each screen in XD, and kept a shared doc of open questions. Over a few sprints, the back-and-forth dropped noticeably.</p>
+      <div class="spec">
+        <div class="spec-h"><b>Photo ID upload · states</b><span>The kind of notes I kept beside each screen in XD</span></div>
+        <div class="spec-r spec-th"><span>State</span><span>What happens</span><span>Message</span></div>
+        <div class="spec-r"><span>Empty</span><span>Add photo button shown. Continue stays off.</span><span><em>None</em></span></div>
+        <div class="spec-r"><span>Uploading</span><span>Progress shows on the row.</span><span>Uploading…</span></div>
+        <div class="spec-r"><span>Uploaded</span><span>Green tag, with the photo kept on the row.</span><span><em>None</em></span></div>
+        <div class="spec-r"><span>Unreadable</span><span>Row shows an error, with a retake button.</span><span>We couldn’t read this photo. Try again in better light.</span></div>
+      </div>
+      <p class="mob-note" style="font-size:12px;color:var(--text-cap);margin-top:10px">Recreated sample. Names and wording are placeholders, not the bank’s.</p>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="cs-section" id="results" data-fade>
+      <span class="eyebrow">Outcome</span>
+      <h2 class="cs-h2">From wireframes to owning flows</h2>
+      <p class="cs-p">By the time I finished, the digital onboarding flow had gone live.</p>
+      <div class="res">
+      <div class="res-in">
+        <div class="res-grid">
+          <div>
+            <div class="res-num"><b>~15</b>%</div>
+            <div class="res-lab">Fewer repeated clarifications from developers, after I documented every state next to each screen</div>
+          </div>
+          <div class="res-side">
+            <div class="res-item"><b>It went live</b><span>The digital onboarding flow was live by the time I finished.</span></div>
+            <div class="res-item"><b>More ownership</b><span>I went from making wireframes to owning a few full flows myself.</span></div>
+          </div>
+        </div>
+        <div class="res-q">
+          <p class="res-qt"><span class="mk">From making wireframes to owning a few full flows myself.</span></p>
+          <div class="res-qa">— What set me up for the designer role right after</div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="cs-end">
+  <div class="next-project" data-fade>
+    <div>
+      <div class="next-label">Next case study</div>
+      <div class="next-title">Zippi — Robot Delivery App</div>
+    </div>
+    <a href="zippi.html" class="next-link">
+      View project
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M7.5 2.5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ═══ CONTACT ════════════════════════════════════ -->
+<div class="contact-block" id="contact">
+  <div class="cb" data-fade>
+    <div class="cb-main">
+      <div class="cb-eye">Get in touch</div>
+      <h2>Let's build something meaningful together.</h2>
+      <div class="cb-mail">
+        <a href="mailto:bhegade.anishaa@gmail.com">bhegade.anishaa@gmail.com</a>
+        <button type="button" class="cb-copy" data-copy="bhegade.anishaa@gmail.com" aria-label="Copy email address">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="4.5" y="4.5" width="7.5" height="7.5" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 2.5H4.1A1.6 1.6 0 002.5 4.1v5.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span class="cb-copy-t" aria-live="polite">Copy</span>
+        </button>
+      </div>
+    </div>
+    <div class="cb-links">
+      <a class="cb-row" href="https://www.linkedin.com/in/anisha-bhegade" target="_blank" rel="noopener">
+        <span><b>LinkedIn</b><span class="cb-s">linkedin.com/in/anisha-bhegade</span></span>
+        <svg class="cb-ar ext" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H5.2M11 3v5.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="cb-row" href="Anisha_Resume.pdf" target="_blank" rel="noopener">
+        <span><b>Resume</b><span class="cb-s">Experience and skills, in one place</span></span>
+        <svg class="cb-ar" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold:0.1, rootMargin:'0px 0px -32px 0px' });
+  document.querySelectorAll('[data-fade]').forEach(el => obs.observe(el));
+</script>
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    ['.journey','.brief','.cover-stage','.kp-stage','.ba2'].forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (c) {
+        Array.prototype.forEach.call(c.children, function (el, k) { el.style.setProperty('--k', k); });
+      });
+    });
+    var rail = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+    var railSecs = rail.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    function spy() {
+      if (!rail.length) return;
+      var y = window.innerHeight * 0.35, cur = 0;
+      railSecs.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= y) cur = i; });
+      rail.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+    }
+    var bar = document.querySelector('.progress i'), nav = document.querySelector('nav'), ticking = false;
+    function onScroll() {
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0) + ')';
+      nav.classList.toggle('scrolled', h.scrollTop > 8);
+      spy();
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+    var stat = document.querySelector('.res-num b');
+    if (stat && !reduce) {
+      var m = stat.textContent.match(/^(\D*)(\d+)(.*)$/);
+      if (m) {
+        var pre = m[1], target = parseInt(m[2], 10), post = m[3];
+        var cObs = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            cObs.disconnect();
+            var t0 = performance.now(), dur = 1100;
+            (function tick(now) {
+              var p = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+              stat.textContent = pre + Math.round(target * eased) + post;
+              if (p < 1) requestAnimationFrame(tick);
+            })(t0);
+          });
+        }, { threshold: 0.6 });
+        stat.textContent = pre + '0' + post;
+        cObs.observe(stat);
+      }
+    }
+  })();
+</script>
+<script>
+  (function () {
+    var b = document.querySelector('.cb-copy'); if (!b) return;
+    var t = b.querySelector('.cb-copy-t'), val = b.getAttribute('data-copy');
+    function done() { b.classList.add('ok'); t.textContent = 'Copied'; setTimeout(function () { b.classList.remove('ok'); t.textContent = 'Copy'; }, 1800); }
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = val; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+      document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).then(done, fallback); else fallback();
+    });
+  })();
+</script>
+</body>
+</html>
