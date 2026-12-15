@@ -369,6 +369,146 @@
     .plat-l { font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-3); margin-bottom:12px; }
     .plat-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .plat-i { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--border); border-radius:var(--r-md); padding:12px 14px; font-size:14px; font-weight:600; color:var(--text); transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+
+    /* ── iOS PROTOTYPE: iPhone 16 (393 × 852 pt), tap-through flow with native-style transitions (recreated, generic, sample data) ── */
+    .mob { margin-top:40px; }
+    .mob-top { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:14px; min-height:32px; }
+    .mob-l { font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-3); }
+    .mob-reset { font:inherit; font-size:12px; font-weight:600; color:var(--text-2); background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:6px 14px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:background .2s; }
+    .mob-reset:hover { background:#E9E9E5; }
+    .mob-reset[hidden] { display:none; }
+    .mob-reset svg { width:13px; height:13px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .mob-reset:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .mob-steps { list-style:none; margin:0 0 16px; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+    .mob-steps li { display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:var(--text-3); padding:5px 13px 5px 5px; border-radius:999px; border:1px solid var(--border); background:#fff; transition:background .25s, color .25s, border-color .25s; }
+    .mob-steps li b { width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:11px; background:var(--surface); color:var(--text-3); transition:background .25s, color .25s; }
+    .mob-steps li.past { color:var(--text-2); }
+    .mob-steps li.past b { background:var(--accent-light); color:var(--accent); }
+    .mob-steps li.cur { background:var(--text); border-color:var(--text); color:#fff; }
+    .mob-steps li.cur b { background:#fff; color:var(--text); }
+    .mob-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; justify-items:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); padding:40px 24px 28px; }
+    .mob-item { margin:0; display:flex; flex-direction:column; align-items:center; gap:18px; width:100%; }
+    .mob-item figcaption { font-size:12.5px; font-weight:600; color:var(--text-2); }
+    .mob-hint { margin:14px 0 0; display:flex; align-items:center; gap:9px; font-size:13.5px; color:var(--text-2); }
+    .mob-hint::before { content:''; flex:none; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+
+    .ph { container-type:inline-size; width:100%; max-width:290px; --u:.24325cqw; --ease:cubic-bezier(.32,.72,0,1); }
+    .ph.light { --bg:#F2F2F7; --card:#fff; --card2:#fff; --sheet:#F2F2F7; --fg:#111; --mut:#6B6B70; --ac:#006AFF; --acfg:#fff; --tint:#E8F1FF; --fill:#E9E9EE; --line:#E3E3E8; --bar:#F9F9FB; --chart:#B5D2FF; --grab:rgba(60,60,67,.3); --ping:rgba(0,106,255,.38); }
+    .ph.dark { --bg:#000; --card:#1C1C1E; --card2:#2C2C2E; --sheet:#1C1C1E; --fg:#F4F4F5; --mut:#A6A6AB; --ac:#6EA8FF; --acfg:#0B0B0C; --tint:#1B2A44; --fill:#2C2C2E; --line:#2E2E31; --bar:#121213; --chart:#35507F; --grab:rgba(235,235,245,.3); --ping:rgba(110,168,255,.42); }
+    .ph-d { position:relative; box-sizing:border-box; aspect-ratio:100/211.65; border:2.2cqw solid #121214; border-radius:calc(calc(55*var(--u)) + 2.2cqw); overflow:hidden; background:var(--bg); color:var(--fg); font-family:'Inter',-apple-system,system-ui,sans-serif; box-shadow:0 24px 44px -16px rgba(17,17,17,.38); }
+    .ph-d *, .ph-d *::before, .ph-d *::after { box-sizing:border-box; }
+    :where(.ph-d) button { appearance:none; -webkit-appearance:none; border:0; margin:0; padding:0; background:none; font:inherit; color:inherit; text-align:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    .ph-d button:focus-visible { outline:2px solid var(--ac); outline-offset:2px; }
+    .ph-d button:active { opacity:.65; }
+    .ph-isl { position:absolute; z-index:8; top:calc(11*var(--u)); left:50%; transform:translateX(-50%); width:calc(126*var(--u)); height:calc(37*var(--u)); border-radius:99px; background:#000; }
+    .ph-st { position:absolute; z-index:7; top:0; left:0; right:0; height:calc(59*var(--u)); display:flex; align-items:center; justify-content:space-between; padding:calc(2*var(--u)) calc(33*var(--u)) 0 calc(52*var(--u)); font-size:calc(17*var(--u)); font-weight:600; pointer-events:none; }
+    .ph-st svg { width:calc(66*var(--u)); height:auto; fill:currentColor; display:block; }
+    .ph-home { position:absolute; z-index:7; bottom:calc(8*var(--u)); left:50%; transform:translateX(-50%); width:calc(134*var(--u)); height:calc(5*var(--u)); border-radius:99px; background:var(--fg); }
+
+    /* screens: the detail screen pushes in from the right while the dashboard shifts left, like a UINavigationController */
+    .ph-s { position:absolute; inset:0; display:flex; flex-direction:column; padding-top:calc(59*var(--u)); background:var(--bg); will-change:transform; transition:transform .46s var(--ease); }
+    .ph-s[data-s="0"]::after { content:''; position:absolute; inset:0; background:#000; opacity:0; pointer-events:none; transition:opacity .46s var(--ease); }
+    .ph-s[data-s="1"] { z-index:2; transform:translateX(100%); box-shadow:-10px 0 28px rgba(0,0,0,.16); }
+    .mob:not([data-step="0"]) .ph-s[data-s="1"] { transform:none; }
+    .mob:not([data-step="0"]) .ph-s[data-s="0"] { transform:translateX(-28%); }
+    .mob:not([data-step="0"]) .ph-s[data-s="0"]::after { opacity:.14; }
+    .ph-nav { flex:none; position:relative; height:calc(44*var(--u)); display:flex; align-items:center; justify-content:space-between; padding:0 calc(8*var(--u)); }
+    .ph-back { position:relative; z-index:1; display:flex; align-items:center; font-size:calc(17*var(--u)); color:var(--ac); padding:0 calc(6*var(--u)) 0 0; }
+    .ph-back svg { width:calc(24*var(--u)); height:calc(24*var(--u)); stroke:currentColor; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+    .ph-nt { position:absolute; left:0; right:0; text-align:center; font-size:calc(17*var(--u)); font-weight:600; pointer-events:none; }
+    .ph-av { margin-left:auto; margin-right:calc(12*var(--u)); width:calc(32*var(--u)); height:calc(32*var(--u)); border-radius:50%; background:var(--ac); color:var(--acfg); font-size:calc(12*var(--u)); font-weight:700; display:grid; place-items:center; }
+    .ph-lt { margin:0; padding:calc(2*var(--u)) calc(20*var(--u)) 0; font-size:calc(34*var(--u)); font-weight:700; letter-spacing:-.025em; line-height:calc(41*var(--u)); }
+    .ph-sub { margin:0; padding:calc(2*var(--u)) calc(20*var(--u)) calc(14*var(--u)); font-size:calc(15*var(--u)); color:var(--mut); }
+    .ph-ask { margin:0 calc(16*var(--u)); height:calc(44*var(--u)); border-radius:99px; background:var(--card); display:flex; align-items:center; gap:calc(10*var(--u)); padding:0 calc(16*var(--u)); font-size:calc(15*var(--u)); color:var(--mut); }
+    .ph-ask svg { width:calc(18*var(--u)); height:calc(18*var(--u)); fill:var(--ac); flex:none; }
+    .ph-sec { margin:calc(20*var(--u)) calc(20*var(--u)) calc(8*var(--u)); font-size:calc(13*var(--u)); font-weight:500; color:var(--mut); }
+    .ph-tap { display:flex; flex-wrap:wrap; align-items:center; gap:0 calc(10*var(--u)); width:calc(100% - calc(32*var(--u))); margin:0 calc(16*var(--u)); padding:calc(16*var(--u)); background:var(--card); border-radius:calc(20*var(--u)); }
+    .ph-tap > .ph-tapin { flex:1; min-width:0; }
+    .ph-tap > svg { width:calc(20*var(--u)); height:calc(20*var(--u)); flex:none; stroke:var(--mut); fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .mob[data-step="0"]:not([data-res]) .ph-tap { animation:ph-ping 1.9s ease-out infinite; }
+    @keyframes ph-ping { 0% { box-shadow:0 0 0 0 var(--ping); } 70%, 100% { box-shadow:0 0 0 calc(10*var(--u)) transparent; } }
+    .ph-lab { display:block; font-size:calc(12*var(--u)); font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ac); margin-bottom:calc(6*var(--u)); }
+    .ph-h { display:block; font-size:calc(20*var(--u)); font-weight:600; letter-spacing:-.02em; line-height:calc(25*var(--u)); }
+    .ph-p { display:block; margin-top:calc(6*var(--u)); font-size:calc(15*var(--u)); line-height:calc(20*var(--u)); color:var(--mut); }
+    .ph-sk { margin:calc(12*var(--u)) calc(16*var(--u)) 0; padding:calc(16*var(--u)); background:var(--card); border-radius:calc(20*var(--u)); display:flex; flex-direction:column; gap:calc(10*var(--u)); }
+    .ph-sk i { display:block; height:calc(10*var(--u)); border-radius:99px; background:var(--line); }
+    .ph-sk i:nth-child(1) { width:34%; } .ph-sk i:nth-child(2) { width:84%; } .ph-sk i:nth-child(3) { width:60%; }
+    .ph-tabs { margin-top:auto; flex:none; display:flex; padding:calc(6*var(--u)) calc(4*var(--u)) calc(34*var(--u)); background:var(--bar); border-top:1px solid var(--line); }
+    .ph-tabs span { flex:1; display:flex; flex-direction:column; align-items:center; gap:calc(2*var(--u)); font-size:calc(10*var(--u)); font-weight:500; color:var(--mut); }
+    .ph-tabs span.on { color:var(--ac); }
+    .ph-tabs svg { width:calc(26*var(--u)); height:calc(26*var(--u)); stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .ph-tabs svg .f { fill:currentColor; stroke:none; }
+
+    /* inline result: grows in place instead of opening another screen */
+    .ph-grow { display:grid; grid-template-rows:0fr; width:100%; transition:grid-template-rows .5s var(--ease); }
+    .ph-grow > span, .ph-grow > div { display:block; min-height:0; overflow:hidden; }
+    .mob[data-res] .ph-grow.gres { grid-template-rows:1fr; }
+    .ph-rbar { display:none; align-items:center; gap:calc(8*var(--u)); margin-top:calc(12*var(--u)); padding:calc(10*var(--u)) calc(12*var(--u)); border-radius:calc(12*var(--u)); font-size:calc(15*var(--u)); font-weight:600; line-height:calc(20*var(--u)); }
+    .ph-rbar svg { width:calc(22*var(--u)); height:calc(22*var(--u)); flex:none; }
+    .ph-rbar.r-ok { background:var(--tint); color:var(--ac); }
+    .ph-rbar.r-no { background:var(--fill); color:var(--fg); }
+    .mob[data-res="ok"] .ph-rbar.r-ok, .mob[data-res="no"] .ph-rbar.r-no { display:flex; }
+    .ph-rbar.r-ok path { stroke-dasharray:30; stroke-dashoffset:30; }
+    .mob[data-res="ok"] .ph-rbar.r-ok path { animation:ph-draw .5s .3s var(--ease) forwards; }
+    @keyframes ph-draw { to { stroke-dashoffset:0; } }
+    .ph-tap .ph-grow { margin-top:0; }
+    .ph-tap .ph-rbar { margin-top:calc(12*var(--u)); }
+
+    .ph-body { flex:1; min-height:0; display:flex; flex-direction:column; padding:calc(8*var(--u)) calc(16*var(--u)) 0; }
+    .ph-box { background:var(--card); border-radius:calc(20*var(--u)); padding:calc(20*var(--u)); }
+    .ph-box .ph-h { font-size:calc(24*var(--u)); line-height:calc(29*var(--u)); font-weight:700; letter-spacing:-.025em; }
+    .ph-conf { display:flex; align-items:center; gap:calc(8*var(--u)); margin-top:calc(16*var(--u)); padding:calc(12*var(--u)) calc(10*var(--u)); background:var(--tint); border-radius:calc(12*var(--u)); font-size:calc(14*var(--u)); line-height:calc(19*var(--u)); white-space:nowrap; }
+    .ph-bars { flex:none; display:inline-flex; align-items:flex-end; gap:calc(2*var(--u)); }
+    .ph-bars i { display:block; width:calc(5*var(--u)); border-radius:calc(1.5*var(--u)); background:var(--line); }
+    .ph-bars i:nth-child(1) { height:calc(8*var(--u)); } .ph-bars i:nth-child(2) { height:calc(13*var(--u)); } .ph-bars i:nth-child(3) { height:calc(18*var(--u)); } .ph-bars i:nth-child(4) { height:calc(23*var(--u)); }
+    .ph-bars i.on { background:var(--ac); }
+    .ph-roww { margin-top:calc(12*var(--u)); transition:opacity .35s ease, grid-template-rows .5s var(--ease); display:grid; grid-template-rows:1fr; }
+    .ph-roww > div { min-height:0; overflow:hidden; display:flex; flex-direction:column; gap:calc(12*var(--u)); }
+    .mob[data-res] .ph-roww { grid-template-rows:0fr; opacity:0; }
+    .ph-row { display:flex; align-items:center; justify-content:space-between; width:100%; background:var(--card); border-radius:calc(16*var(--u)); padding:0 calc(16*var(--u)); height:calc(52*var(--u)); font-size:calc(17*var(--u)); color:var(--ac); }
+    .ph-row svg { width:calc(18*var(--u)); height:calc(18*var(--u)); stroke:var(--mut); fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .ph-foot { margin:0; text-align:center; font-size:calc(13*var(--u)); color:var(--mut); }
+    .ph-actw { flex:none; display:grid; margin-top:auto; padding:calc(12*var(--u)) calc(16*var(--u)) calc(34*var(--u)); }
+    .ph-actw > div { grid-area:1 / 1; display:flex; flex-direction:column; gap:calc(10*var(--u)); transition:opacity .35s ease, transform .5s var(--ease); }
+    .ph-act-d { opacity:0; transform:translateY(calc(14*var(--u))); pointer-events:none; }
+    .mob[data-res] .ph-act-a { opacity:0; transform:translateY(calc(-14*var(--u))); pointer-events:none; }
+    .mob[data-res] .ph-act-d { opacity:1; transform:none; pointer-events:auto; }
+    .ph-btn { display:flex; align-items:center; justify-content:center; width:100%; height:calc(50*var(--u)); border-radius:calc(14*var(--u)); background:var(--fill); color:var(--ac); font-size:calc(17*var(--u)); font-weight:600; text-align:center; }
+    .ph-btn.p { background:var(--ac); color:var(--acfg); }
+
+    /* "Why this suggestion" opens as a bottom sheet over the same screen */
+    .ph-scrim { position:absolute; inset:0; z-index:3; background:#000; opacity:0; pointer-events:none; transition:opacity .46s var(--ease); }
+    .mob[data-step="2"] .ph-scrim { opacity:.4; pointer-events:auto; }
+    .ph-sheet { position:absolute; z-index:4; left:0; right:0; bottom:0; transform:translateY(103%); transition:transform .5s var(--ease); background:var(--sheet); border-radius:calc(38*var(--u)) calc(38*var(--u)) 0 0; box-shadow:0 -6px 30px rgba(0,0,0,.18); }
+    .mob[data-step="2"] .ph-sheet { transform:none; }
+    .ph-grab { position:absolute; top:calc(6*var(--u)); left:50%; transform:translateX(-50%); width:calc(36*var(--u)); height:calc(5*var(--u)); border-radius:99px; background:var(--grab); }
+    .ph-sh-nav { position:relative; height:calc(58*var(--u)); display:flex; align-items:center; justify-content:center; padding-top:calc(6*var(--u)); }
+    .ph-sh-nav .ph-nt { top:calc(6*var(--u)); bottom:0; display:flex; align-items:center; justify-content:center; }
+    .ph-x { position:absolute; right:calc(14*var(--u)); top:calc(14*var(--u)); width:calc(30*var(--u)); height:calc(30*var(--u)); border-radius:50%; background:var(--fill); display:grid; place-items:center; color:var(--mut); }
+    .ph-x svg { width:calc(14*var(--u)); height:calc(14*var(--u)); stroke:currentColor; fill:none; stroke-width:2.6; stroke-linecap:round; }
+    .ph-sheet .ph-body { padding-top:0; }
+    .ph-sheet .ph-box { background:var(--card2); }
+    .ph-why-h { margin:0; font-size:calc(22*var(--u)); font-weight:700; letter-spacing:-.025em; line-height:calc(27*var(--u)); }
+    .ph-why-s { margin:calc(4*var(--u)) 0 0; font-size:calc(15*var(--u)); color:var(--mut); }
+    .ph-chart { display:flex; align-items:flex-end; gap:calc(8*var(--u)); height:calc(104*var(--u)); margin-top:calc(16*var(--u)); border-bottom:1px solid var(--line); }
+    .ph-chart i { flex:1; display:block; height:var(--h); border-radius:calc(4*var(--u)) calc(4*var(--u)) 0 0; background:var(--chart); transform-origin:50% 100%; transition:transform .6s var(--ease); transform:scaleY(.2); }
+    .mob[data-step="2"] .ph-chart i { transform:none; }
+    .mob[data-step="2"] .ph-chart i:nth-child(2) { transition-delay:.04s; } .mob[data-step="2"] .ph-chart i:nth-child(3) { transition-delay:.08s; } .mob[data-step="2"] .ph-chart i:nth-child(4) { transition-delay:.12s; } .mob[data-step="2"] .ph-chart i:nth-child(5) { transition-delay:.16s; } .mob[data-step="2"] .ph-chart i:nth-child(6) { transition-delay:.2s; } .mob[data-step="2"] .ph-chart i:nth-child(7) { transition-delay:.24s; }
+    .ph-chart i.hi { background:var(--ac); }
+    .ph-chartx { display:flex; gap:calc(8*var(--u)); margin-top:calc(6*var(--u)); font-size:calc(11*var(--u)); color:var(--mut); }
+    .ph-chartx span { flex:1; text-align:center; }
+    .ph-stats { display:flex; gap:calc(8*var(--u)); margin-top:calc(16*var(--u)); }
+    .ph-stats div { flex:1; padding:calc(10*var(--u)); background:var(--bg); border-radius:calc(12*var(--u)); }
+    .ph-stats b { display:block; font-size:calc(19*var(--u)); font-weight:700; letter-spacing:-.02em; }
+    .ph-stats span { font-size:calc(12*var(--u)); color:var(--mut); }
+    .ph-src { margin:calc(12*var(--u)) 0 0; font-size:calc(13*var(--u)); color:var(--mut); }
+    @media(max-width:560px) { .mob-grid { grid-template-columns:1fr; padding:32px 16px 24px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .ph-s, .ph-s::after, .ph-scrim, .ph-sheet, .ph-grow, .ph-roww, .ph-actw > div, .ph-chart i, .mob-steps li, .mob-steps li b { transition:none !important; }
+      .mob[data-step="0"]:not([data-res]) .ph-tap { animation:none; }
+      .ph-rbar.r-ok path { stroke-dashoffset:0; animation:none !important; }
+      .ph-chart i { transform:none; }
+    }
     .plat-i:hover { transform:translateY(-2px); border-color:var(--accent-mid); box-shadow:0 8px 20px rgba(17,17,17,.06); }
     .plat-ic { width:34px; height:34px; flex-shrink:0; border-radius:10px; background:var(--accent-light); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; }
     .plat-ic svg { width:18px; height:18px; }
@@ -559,7 +699,7 @@
       [data-fade].in .eyebrow { animation:fadeIn .6s ease backwards; }
       [data-fade].in .cs-h2 { animation:riseIn .85s cubic-bezier(.2,.7,.2,1) .06s backwards; }
       [data-fade].in .callout { animation:slideIn .8s cubic-bezier(.2,.7,.2,1) .3s backwards; }
-      [data-fade].in :is(.journey,.pain-grid,.hs,.research-stat,.sc-grid,.conf-legend,.ba-grid,.mc-flow,.st-grid,.mode-grid,.chat,.brief,.edge-grid,.plat-grid) > * {
+      [data-fade].in :is(.journey,.pain-grid,.hs,.research-stat,.sc-grid,.conf-legend,.ba-grid,.mc-flow,.st-grid,.mode-grid,.chat,.brief,.edge-grid,.plat-grid,.mob-grid) > * {
         animation:riseIn .65s cubic-bezier(.2,.7,.2,1) backwards;
         animation-delay:calc(var(--k,0) * 100ms + .12s);
       }
@@ -866,6 +1006,19 @@
           <div class="plat"><div class="plat-l">Same component on</div><div class="plat-grid"><div class="plat-i"><span class="plat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".4"/><circle cx="9" cy="6.5" r=".4"/></svg></span>Web</div><div class="plat-i"><span class="plat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg></span>iOS</div><div class="plat-i"><span class="plat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><circle cx="12" cy="5.4" r=".5"/><path d="M10 18.5h4"/></svg></span>Android</div><div class="plat-i"><span class="plat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="10.5" rx="2"/><path d="M12 14v3M8 20.5h8M9 17h6"/></svg></span>POS register</div></div></div>
         </div>
       </div>
+
+      <div class="mob" data-step="0">
+        <div class="mob-top">
+          <div class="mob-l">Tap through the flow on iOS screen</div>
+          <button type="button" class="mob-reset" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg> Start over</button>
+        </div>
+        <ol class="mob-steps"><li><b>1</b>Dashboard</li><li><b>2</b>Suggested action</li><li><b>3</b>Why this suggestion</li><li><b>4</b>Approve or Not now</li></ol>
+        <div class="mob-grid">
+          <figure class="mob-item"><div class="ph light" role="group" aria-label="iOS prototype, light mode. Tap through the suggested action flow."><div class="ph-d"><i class="ph-isl" aria-hidden="true"></i><div class="ph-st" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/><path d="M24 4.2a8 8 0 0 1 12 0M26.4 6.8a4.6 4.6 0 0 1 7.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="10" r="1.3"/><rect x="40" y="1" width="12" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="41.4" y="2.4" width="9" height="7.2" rx="1.5"/></svg></div><section class="ph-s" data-s="0"><div class="ph-nav"><span class="ph-av" aria-hidden="true">CC</span></div><h5 class="ph-lt">Dashboard</h5><p class="ph-sub">Corner Café</p><div class="ph-ask" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg> What’s about to run out?</div><p class="ph-sec">1 suggested action</p><button type="button" class="ph-tap" data-go="1"><span class="ph-tapin"><span class="ph-lab">Suggested action</span><span class="ph-h">Reorder 40 units of oat milk</span><span class="ph-p">You’re likely to run out in about 2 days.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span class="ph-grow gres"><span><span class="ph-rbar r-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--ac)"/><path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="var(--acfg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Reorder approved</span><span class="ph-rbar r-no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--mut)"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round"/></svg> Not now · nothing was ordered</span></span></span></button><div class="ph-sk" aria-hidden="true"><i></i><i></i><i></i></div><nav class="ph-tabs" aria-hidden="true"><span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/></svg>Orders</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Items</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="6" cy="12" r="1.5"/><circle class="f" cx="12" cy="12" r="1.5"/><circle class="f" cx="18" cy="12" r="1.5"/></svg>More</span></nav></section><section class="ph-s" data-s="1"><div class="ph-nav"><button type="button" class="ph-back" data-go="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><span class="ph-nt">Suggested action</span></div><div class="ph-body"><div class="ph-box"><span class="ph-lab">Suggested action</span><span class="ph-h">Reorder 40 units of oat milk</span><span class="ph-p">You’re likely to run out in about 2 days.</span><div class="ph-conf"><span class="ph-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>High confidence · likely range 36–44</div><span class="ph-grow gres"><span><span class="ph-rbar r-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--ac)"/><path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="var(--acfg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Reorder approved</span><span class="ph-rbar r-no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--mut)"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round"/></svg> Not now · nothing was ordered</span></span></span></div><div class="ph-roww"><div><button type="button" class="ph-row" data-go="2"><span>Why this suggestion</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="ph-foot">Nothing happens until you approve.</p></div></div></div><div class="ph-actw"><div class="ph-act-a"><button type="button" class="ph-btn p" data-act="ok">Approve</button><button type="button" class="ph-btn" data-act="no">Not now</button></div><div class="ph-act-d"><button type="button" class="ph-btn p" data-go="0">Done</button></div></div></section><div class="ph-scrim" data-go="1" aria-hidden="true"></div><aside class="ph-sheet" aria-label="Why this suggestion"><i class="ph-grab" aria-hidden="true"></i><div class="ph-sh-nav"><span class="ph-nt">Why this suggestion</span><button type="button" class="ph-x" data-go="1" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ph-body"><div class="ph-box"><h6 class="ph-why-h">Oat milk is selling faster than usual</h6><p class="ph-why-s">Units sold per day, last 7 days</p><div class="ph-chart" aria-hidden="true"><i style="--h:38%"></i><i style="--h:42%"></i><i style="--h:40%"></i><i style="--h:46%"></i><i style="--h:58%"></i><i class="hi" style="--h:100%"></i><i class="hi" style="--h:88%"></i></div><div class="ph-chartx" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="ph-stats"><div><b>14</b><span>On hand</span></div><div><b>~9</b><span>Sold a day</span></div><div><b>~2 days</b><span>Until out</span></div></div><p class="ph-src">Based on your last 30 days of sales and current stock.</p></div></div><div class="ph-actw"><div class="ph-act-s"><button type="button" class="ph-btn p" data-act="ok">Approve</button><button type="button" class="ph-btn" data-act="no">Not now</button></div></div></aside><i class="ph-home" aria-hidden="true"></i></div></div><figcaption>Light</figcaption></figure>
+          <figure class="mob-item"><div class="ph dark" aria-hidden="true"><div class="ph-d"><i class="ph-isl" aria-hidden="true"></i><div class="ph-st" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/><path d="M24 4.2a8 8 0 0 1 12 0M26.4 6.8a4.6 4.6 0 0 1 7.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="10" r="1.3"/><rect x="40" y="1" width="12" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="41.4" y="2.4" width="9" height="7.2" rx="1.5"/></svg></div><section class="ph-s" data-s="0"><div class="ph-nav"><span class="ph-av" aria-hidden="true">CC</span></div><h5 class="ph-lt">Dashboard</h5><p class="ph-sub">Corner Café</p><div class="ph-ask" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg> What’s about to run out?</div><p class="ph-sec">1 suggested action</p><button type="button" class="ph-tap" data-go="1" tabindex="-1"><span class="ph-tapin"><span class="ph-lab">Suggested action</span><span class="ph-h">Reorder 40 units of oat milk</span><span class="ph-p">You’re likely to run out in about 2 days.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span class="ph-grow gres"><span><span class="ph-rbar r-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--ac)"/><path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="var(--acfg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Reorder approved</span><span class="ph-rbar r-no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--mut)"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round"/></svg> Not now · nothing was ordered</span></span></span></button><div class="ph-sk" aria-hidden="true"><i></i><i></i><i></i></div><nav class="ph-tabs" aria-hidden="true"><span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/></svg>Orders</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Items</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="6" cy="12" r="1.5"/><circle class="f" cx="12" cy="12" r="1.5"/><circle class="f" cx="18" cy="12" r="1.5"/></svg>More</span></nav></section><section class="ph-s" data-s="1"><div class="ph-nav"><button type="button" class="ph-back" data-go="0" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><span class="ph-nt">Suggested action</span></div><div class="ph-body"><div class="ph-box"><span class="ph-lab">Suggested action</span><span class="ph-h">Reorder 40 units of oat milk</span><span class="ph-p">You’re likely to run out in about 2 days.</span><div class="ph-conf"><span class="ph-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>High confidence · likely range 36–44</div><span class="ph-grow gres"><span><span class="ph-rbar r-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--ac)"/><path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="var(--acfg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Reorder approved</span><span class="ph-rbar r-no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--mut)"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round"/></svg> Not now · nothing was ordered</span></span></span></div><div class="ph-roww"><div><button type="button" class="ph-row" data-go="2" tabindex="-1"><span>Why this suggestion</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="ph-foot">Nothing happens until you approve.</p></div></div></div><div class="ph-actw"><div class="ph-act-a"><button type="button" class="ph-btn p" data-act="ok" tabindex="-1">Approve</button><button type="button" class="ph-btn" data-act="no" tabindex="-1">Not now</button></div><div class="ph-act-d"><button type="button" class="ph-btn p" data-go="0" tabindex="-1">Done</button></div></div></section><div class="ph-scrim" data-go="1" aria-hidden="true"></div><aside class="ph-sheet" aria-label="Why this suggestion"><i class="ph-grab" aria-hidden="true"></i><div class="ph-sh-nav"><span class="ph-nt">Why this suggestion</span><button type="button" class="ph-x" data-go="1" aria-label="Close" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ph-body"><div class="ph-box"><h6 class="ph-why-h">Oat milk is selling faster than usual</h6><p class="ph-why-s">Units sold per day, last 7 days</p><div class="ph-chart" aria-hidden="true"><i style="--h:38%"></i><i style="--h:42%"></i><i style="--h:40%"></i><i style="--h:46%"></i><i style="--h:58%"></i><i class="hi" style="--h:100%"></i><i class="hi" style="--h:88%"></i></div><div class="ph-chartx" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="ph-stats"><div><b>14</b><span>On hand</span></div><div><b>~9</b><span>Sold a day</span></div><div><b>~2 days</b><span>Until out</span></div></div><p class="ph-src">Based on your last 30 days of sales and current stock.</p></div></div><div class="ph-actw"><div class="ph-act-s"><button type="button" class="ph-btn p" data-act="ok" tabindex="-1">Approve</button><button type="button" class="ph-btn" data-act="no" tabindex="-1">Not now</button></div></div></aside><i class="ph-home" aria-hidden="true"></i></div></div><figcaption>Dark</figcaption></figure>
+        </div>
+        <p class="mob-hint" aria-live="polite"><span>Tap the suggested action on the dashboard.</span></p>
+      </div>
     </section>
 
     <!-- RESULTS -->
@@ -947,7 +1100,7 @@
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // stagger indices for grouped children and table rows
-    ['.journey','.pain-grid','.hs','.research-stat','.sc-grid','.conf-legend','.ba-grid','.mc-flow','.st-grid','.mode-grid','.ws-two','.ws-chart','.ws-qchips','.chat','.brief','.edge-grid','.plat-grid'].forEach(function (sel) {
+    ['.journey','.pain-grid','.hs','.research-stat','.sc-grid','.conf-legend','.ba-grid','.mc-flow','.st-grid','.mode-grid','.ws-two','.ws-chart','.ws-qchips','.chat','.brief','.edge-grid','.plat-grid','.mob-grid'].forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (c) {
         Array.prototype.forEach.call(c.children, function (el, k) { el.style.setProperty('--k', k); });
       });
@@ -1033,6 +1186,52 @@
     b.addEventListener('click', function () {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).then(done, fallback); else fallback();
     });
+  })();
+</script>
+<script>
+  (function () {
+    var m = document.querySelector('.mob'); if (!m) return;
+    var chips = m.querySelectorAll('.mob-steps li'),
+        hint = m.querySelector('.mob-hint span'), reset = m.querySelector('.mob-reset');
+    var step = 0, res = '';
+    function inert(sel, on) {
+      m.querySelectorAll(sel).forEach(function (el) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+    }
+    function hintText() {
+      if (res === 'ok') return step === 0 ? 'Flow complete. Tap Start over to replay it.' : 'Approved. Tap Done, or Start over to replay the flow.';
+      if (res === 'no') return step === 0 ? 'Flow complete. Tap Start over to replay it.' : 'Dismissed, nothing was ordered. Tap Done, or Start over to replay the flow.';
+      return ['Tap the suggested action on the dashboard.', 'Tap \u201cWhy this suggestion\u201d to see the data behind it, or decide right here.', 'Approve it, or tap Not now.'][step];
+    }
+    function render(kbd) {
+      m.setAttribute('data-step', step);
+      if (res) m.setAttribute('data-res', res); else m.removeAttribute('data-res');
+      inert('.ph-s[data-s="0"]', step !== 0);
+      inert('.ph-s[data-s="1"]', step === 0 || step === 2);
+      inert('.ph-sheet', step !== 2);
+      inert('.ph-act-a', !!res);
+      inert('.ph-act-d', !res);
+      var cur = res ? 3 : step;
+      chips.forEach(function (c, k) {
+        c.classList.toggle('cur', k === cur);
+        c.classList.toggle('past', k < cur);
+        if (k === cur) c.setAttribute('aria-current', 'step'); else c.removeAttribute('aria-current');
+      });
+      hint.textContent = hintText();
+      reset.hidden = (step === 0 && !res);
+      if (kbd) {
+        var q = step === 0 ? '.ph-tap' : step === 2 ? '.ph-sheet .ph-x' : (res ? '.ph-act-d button' : '.ph-row');
+        var f = m.querySelector('.ph.light ' + q); if (f) f.focus({ preventScroll: true });
+      }
+    }
+    m.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-go],[data-act]');
+      if (!t || !m.contains(t)) return;
+      if (t.hasAttribute('data-act')) { res = t.getAttribute('data-act'); step = 1; }
+      else step = parseInt(t.getAttribute('data-go'), 10);
+      render(e.detail === 0);
+    });
+    reset.addEventListener('click', function () { step = 0; res = ''; render(false); });
+    render(false);
   })();
 </script>
 </body>
